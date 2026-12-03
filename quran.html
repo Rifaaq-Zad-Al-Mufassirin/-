@@ -9,12 +9,11 @@
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       font-family: Arial, sans-serif;
     }
 
     body {
+      margin: 0;
       background: #f5f7fb;
       color: #222;
     }
@@ -27,12 +26,12 @@
     }
 
     header h1 {
+      margin: 0 0 8px;
       font-size: 25px;
-      margin-bottom: 8px;
     }
 
     header p {
-      font-size: 14px;
+      margin: 0;
     }
 
     .container {
@@ -53,18 +52,17 @@
       background: white;
       padding: 22px;
       border-radius: 16px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.08);
     }
 
-    .box h2 {
+    h2 {
       color: #123c2f;
-      margin-bottom: 15px;
+      margin-top: 0;
     }
 
     label {
       display: block;
-      margin-bottom: 8px;
+      margin: 15px 0 7px;
       font-weight: bold;
     }
 
@@ -74,37 +72,42 @@
       border: 1px solid #ddd;
       border-radius: 10px;
       background: white;
-      font-size: 15px;
-      margin-bottom: 15px;
+      font-size: 16px;
     }
 
     audio {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 20px;
     }
 
-    .surahs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    .buttons {
+      display: flex;
       gap: 10px;
+      margin-top: 15px;
     }
 
-    .surah {
-      background: #f1f5f3;
-      border: none;
-      padding: 14px 8px;
+    button {
+      flex: 1;
+      padding: 13px;
+      border: 0;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 15px;
     }
 
-    .surah:hover {
-      background: #dfeae5;
+    #playBtn {
+      background: #123c2f;
+      color: white;
     }
 
-    .status {
-      margin-top: 12px;
-      color: #555;
+    #stopBtn {
+      background: #eee;
+    }
+
+    #status {
+      margin-top: 15px;
+      text-align: center;
+      color: #666;
       font-size: 14px;
     }
 
@@ -112,7 +115,6 @@
       text-align: center;
       padding: 30px;
       color: #777;
-      font-size: 13px;
     }
   </style>
 </head>
@@ -126,122 +128,126 @@
 
 <main class="container">
 
-  <a class="back" href="dashboard.html">← العودة إلى لوحة الطالب</a>
+  <a class="back" href="dashboard.html">
+    ← العودة إلى لوحة الطالب
+  </a>
 
   <section class="box">
-    <h2>🎧 مشغل القرآن</h2>
+
+    <h2>🎧 تلاوة القرآن الكريم</h2>
 
     <label for="qari">اختر القارئ</label>
 
     <select id="qari">
-      <option value="ar.alafasy">مشاري العفاسي</option>
-      <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
-      <option value="ar.husary">محمود خليل الحصري</option>
-      <option value="ar.minshawi">محمد صديق المنشاوي</option>
+      <option value="afs">مشاري راشد العفاسي</option>
+      <option value="basit">عبد الباسط عبد الصمد</option>
+      <option value="husary">محمود خليل الحصري</option>
+      <option value="minsh">محمد صديق المنشاوي</option>
     </select>
 
     <label for="surah">اختر السورة</label>
 
     <select id="surah">
-      <option value="1">الفاتحة</option>
-      <option value="2">البقرة</option>
-      <option value="3">آل عمران</option>
-      <option value="4">النساء</option>
-      <option value="5">المائدة</option>
-      <option value="6">الأنعام</option>
-      <option value="7">الأعراف</option>
-      <option value="8">الأنفال</option>
-      <option value="9">التوبة</option>
-      <option value="10">يونس</option>
-      <option value="11">هود</option>
-      <option value="12">يوسف</option>
-      <option value="13">الرعد</option>
-      <option value="14">إبراهيم</option>
-      <option value="15">الحجر</option>
-      <option value="16">النحل</option>
-      <option value="17">الإسراء</option>
-      <option value="18">الكهف</option>
-      <option value="19">مريم</option>
-      <option value="20">طه</option>
-      <option value="21">الأنبياء</option>
-      <option value="22">الحج</option>
-      <option value="23">المؤمنون</option>
-      <option value="24">النور</option>
-      <option value="25">الفرقان</option>
-      <option value="26">الشعراء</option>
-      <option value="27">النمل</option>
-      <option value="28">القصص</option>
-      <option value="29">العنكبوت</option>
-      <option value="30">الروم</option>
-      <option value="31">لقمان</option>
-      <option value="32">السجدة</option>
-      <option value="33">الأحزاب</option>
-      <option value="34">سبأ</option>
-      <option value="35">فاطر</option>
-      <option value="36">يس</option>
-      <option value="37">الصافات</option>
-      <option value="38">ص</option>
-      <option value="39">الزمر</option>
-      <option value="40">غافر</option>
-      <option value="41">فصلت</option>
-      <option value="42">الشورى</option>
-      <option value="43">الزخرف</option>
-      <option value="44">الدخان</option>
-      <option value="45">الجاثية</option>
-      <option value="46">الأحقاف</option>
-      <option value="47">محمد</option>
-      <option value="48">الفتح</option>
-      <option value="49">الحجرات</option>
-      <option value="50">ق</option>
-      <option value="51">الذاريات</option>
-      <option value="52">الطور</option>
-      <option value="53">النجم</option>
-      <option value="54">القمر</option>
-      <option value="55">الرحمن</option>
-      <option value="56">الواقعة</option>
-      <option value="57">الحديد</option>
-      <option value="58">المجادلة</option>
-      <option value="59">الحشر</option>
-      <option value="60">الممتحنة</option>
-      <option value="61">الصف</option>
-      <option value="62">الجمعة</option>
-      <option value="63">المنافقون</option>
-      <option value="64">التغابن</option>
-      <option value="65">الطلاق</option>
-      <option value="66">التحريم</option>
-      <option value="67">الملك</option>
-      <option value="68">القلم</option>
-      <option value="69">الحاقة</option>
-      <option value="70">المعارج</option>
-      <option value="71">نوح</option>
-      <option value="72">الجن</option>
-      <option value="73">المزمل</option>
-      <option value="74">المدثر</option>
-      <option value="75">القيامة</option>
-      <option value="76">الإنسان</option>
-      <option value="77">المرسلات</option>
-      <option value="78">النبأ</option>
-      <option value="79">النازعات</option>
-      <option value="80">عبس</option>
-      <option value="81">التكوير</option>
-      <option value="82">الانفطار</option>
-      <option value="83">المطففين</option>
-      <option value="84">الانشقاق</option>
-      <option value="85">البروج</option>
-      <option value="86">الطارق</option>
-      <option value="87">الأعلى</option>
-      <option value="88">الغاشية</option>
-      <option value="89">الفجر</option>
-      <option value="90">البلد</option>
-      <option value="91">الشمس</option>
-      <option value="92">الليل</option>
-      <option value="93">الضحى</option>
-      <option value="94">الشرح</option>
-      <option value="95">التين</option>
-      <option value="96">العلق</option>
-      <option value="97">القدر</option>
-      <option value="98">البينة</option>
-      <option value="99">الزلزلة</option>
+
+      <option value="001">الفاتحة</option>
+      <option value="002">البقرة</option>
+      <option value="003">آل عمران</option>
+      <option value="004">النساء</option>
+      <option value="005">المائدة</option>
+      <option value="006">الأنعام</option>
+      <option value="007">الأعراف</option>
+      <option value="008">الأنفال</option>
+      <option value="009">التوبة</option>
+      <option value="010">يونس</option>
+      <option value="011">هود</option>
+      <option value="012">يوسف</option>
+      <option value="013">الرعد</option>
+      <option value="014">إبراهيم</option>
+      <option value="015">الحجر</option>
+      <option value="016">النحل</option>
+      <option value="017">الإسراء</option>
+      <option value="018">الكهف</option>
+      <option value="019">مريم</option>
+      <option value="020">طه</option>
+      <option value="021">الأنبياء</option>
+      <option value="022">الحج</option>
+      <option value="023">المؤمنون</option>
+      <option value="024">النور</option>
+      <option value="025">الفرقان</option>
+      <option value="026">الشعراء</option>
+      <option value="027">النمل</option>
+      <option value="028">القصص</option>
+      <option value="029">العنكبوت</option>
+      <option value="030">الروم</option>
+      <option value="031">لقمان</option>
+      <option value="032">السجدة</option>
+      <option value="033">الأحزاب</option>
+      <option value="034">سبأ</option>
+      <option value="035">فاطر</option>
+      <option value="036">يس</option>
+      <option value="037">الصافات</option>
+      <option value="038">ص</option>
+      <option value="039">الزمر</option>
+      <option value="040">غافر</option>
+      <option value="041">فصلت</option>
+      <option value="042">الشورى</option>
+      <option value="043">الزخرف</option>
+      <option value="044">الدخان</option>
+      <option value="045">الجاثية</option>
+      <option value="046">الأحقاف</option>
+      <option value="047">محمد</option>
+      <option value="048">الفتح</option>
+      <option value="049">الحجرات</option>
+      <option value="050">ق</option>
+      <option value="051">الذاريات</option>
+      <option value="052">الطور</option>
+      <option value="053">النجم</option>
+      <option value="054">القمر</option>
+      <option value="055">الرحمن</option>
+      <option value="056">الواقعة</option>
+      <option value="057">الحديد</option>
+      <option value="058">المجادلة</option>
+      <option value="059">الحشر</option>
+      <option value="060">الممتحنة</option>
+      <option value="061">الصف</option>
+      <option value="062">الجمعة</option>
+      <option value="063">المنافقون</option>
+      <option value="064">التغابن</option>
+      <option value="065">الطلاق</option>
+      <option value="066">التحريم</option>
+      <option value="067">الملك</option>
+      <option value="068">القلم</option>
+      <option value="069">الحاقة</option>
+      <option value="070">المعارج</option>
+      <option value="071">نوح</option>
+      <option value="072">الجن</option>
+      <option value="073">المزمل</option>
+      <option value="074">المدثر</option>
+      <option value="075">القيامة</option>
+      <option value="076">الإنسان</option>
+      <option value="077">المرسلات</option>
+      <option value="078">النبأ</option>
+      <option value="079">النازعات</option>
+      <option value="080">عبس</option>
+      <option value="081">التكوير</option>
+      <option value="082">الانفطار</option>
+      <option value="083">المطففين</option>
+      <option value="084">الانشقاق</option>
+      <option value="085">البروج</option>
+      <option value="086">الطارق</option>
+      <option value="087">الأعلى</option>
+      <option value="088">الغاشية</option>
+      <option value="089">الفجر</option>
+      <option value="090">البلد</option>
+      <option value="091">الشمس</option>
+      <option value="092">الليل</option>
+      <option value="093">الضحى</option>
+      <option value="094">الشرح</option>
+      <option value="095">التين</option>
+      <option value="096">العلق</option>
+      <option value="097">القدر</option>
+      <option value="098">البينة</option>
+      <option value="099">الزلزلة</option>
       <option value="100">العاديات</option>
       <option value="101">القارعة</option>
       <option value="102">التكاثر</option>
@@ -257,13 +263,20 @@
       <option value="112">الإخلاص</option>
       <option value="113">الفلق</option>
       <option value="114">الناس</option>
+
     </select>
 
-    <audio id="player" controls preload="none"></audio>
+    <audio id="player" controls preload="metadata"></audio>
 
-    <div class="status" id="status">
-      اختر القارئ والسورة ثم اضغط تشغيل.
+    <div class="buttons">
+      <button id="playBtn">▶️ تشغيل</button>
+      <button id="stopBtn">⏹️ إيقاف</button>
     </div>
+
+    <div id="status">
+      اختر السورة ثم اضغط تشغيل
+    </div>
+
   </section>
 
 </main>
@@ -273,28 +286,66 @@
 </footer>
 
 <script>
+
   const qari = document.getElementById("qari");
   const surah = document.getElementById("surah");
   const player = document.getElementById("player");
+  const playBtn = document.getElementById("playBtn");
+  const stopBtn = document.getElementById("stopBtn");
   const status = document.getElementById("status");
 
+  const servers = {
+    afs: "https://server8.mp3quran.net/afs/",
+    basit: "https://server7.mp3quran.net/basit/",
+    husary: "https://server13.mp3quran.net/husr/",
+    minsh: "https://server10.mp3quran.net/minsh/"
+  };
+
   function loadAudio() {
-    const selectedQari = qari.value;
-    const selectedSurah = surah.value.padStart(3, "0");
 
-    const audioUrl =
-      `https://server8.mp3quran.net/${selectedQari}/${selectedSurah}.mp3`;
+    const server = servers[qari.value];
+    const number = surah.value;
 
-    player.src = audioUrl;
+    player.src = server + number + ".mp3";
 
-    status.textContent =
-      "تم اختيار السورة. اضغط ▶️ لتشغيل التلاوة.";
+    player.load();
+
+    status.textContent = "تم اختيار السورة. اضغط تشغيل ▶️";
   }
 
   qari.addEventListener("change", loadAudio);
   surah.addEventListener("change", loadAudio);
 
+  playBtn.addEventListener("click", async function() {
+
+    loadAudio();
+
+    try {
+      await player.play();
+      status.textContent = "▶️ التلاوة تعمل الآن";
+    } catch (error) {
+      status.textContent =
+        "تعذر تشغيل الصوت. اضغط تشغيل مرة أخرى.";
+      console.error(error);
+    }
+
+  });
+
+  stopBtn.addEventListener("click", function() {
+
+    player.pause();
+    player.currentTime = 0;
+
+    status.textContent = "⏹️ تم إيقاف التلاوة";
+
+  });
+
+  player.addEventListener("ended", function() {
+    status.textContent = "انتهت التلاوة.";
+  });
+
   loadAudio();
+
 </script>
 
 </body>
