@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الإعلانات | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #12372a;
+      color: white;
+      text-align: center;
+      padding: 24px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .intro {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .announcement {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+      border-right: 5px solid #12372a;
+    }
+
+    .important {
+      border-right-color: #dc3545;
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .title h2 {
+      margin: 0;
+      color: #12372a;
+      font-size: 20px;
+    }
+
+    .date {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .announcement p {
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .schedule {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .schedule h2 {
+      color: #12372a;
+      margin-top: 0;
+    }
+
+    .day {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px;
+      margin: 8px 0;
+      background: #f5f7fb;
+      border-radius: 10px;
+    }
+
+    .day strong {
+      color: #12372a;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      color: #12372a;
+      text-decoration: none;
+      margin: 25px;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .day {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📢 الإعلانات</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<div class="container">
+
+  <div class="intro">
+    <h2>مرحباً بكم 🌷</h2>
+    <p>
+      هنا تجدون آخر الإعلانات والتنبيهات الخاصة ببرنامج
+      رِفَاقُ زَادِ المُفَسِّرِينَ.
+    </p>
+  </div>
+
+
+  <!-- إعلان مهم -->
+
+  <div class="announcement important">
+
+    <div class="title">
+      <span>📌</span>
+      <h2>إعلان مهم</h2>
+    </div>
+
+    <div class="date">
+      03 ديسمبر 2026
+    </div>
+
+    <p>
+      يرجى متابعة الدروس والمراجعة والالتزام بجدول البرنامج.
+      نسأل الله التوفيق للجميع.
+    </p>
+
+  </div>
+
+
+  <!-- إعلان المراجعة -->
+
+  <div class="announcement">
+
+    <div class="title">
+      <span>📚</span>
+      <h2>مراجعة الدروس</h2>
+    </div>
+
+    <div class="date">
+      03 ديسمبر 2026
+    </div>
+
+    <p>
+      تذكير بضرورة مراجعة الدرس في وقته والاستعداد للأسئلة
+      والمناقشة مع الزملاء.
+    </p>
+
+  </div>
+
+
+  <!-- جدول المراجعة -->
+
+  <div class="schedule">
+
+    <h2>📅 جدول المراجعة</h2>
+
+    <div class="day">
+      <strong>السبت</strong>
+      <span>9:00 مساءً — مراجعة درس اليوم</span>
+    </div>
+
+    <div class="day">
+      <strong>الأحد</strong>
+      <span>9:00 مساءً — مراجعة درس اليوم</span>
+    </div>
+
+    <div class="day">
+      <strong>الإثنين</strong>
+      <span>9:00 مساءً — مراجعة درس اليوم</span>
+    </div>
+
+    <div class="day">
+      <strong>الثلاثاء</strong>
+      <span>9:00 مساءً — مراجعة درس اليوم</span>
+    </div>
+
+    <div class="day">
+      <strong>الخميس</strong>
+      <span>9:00 مساءً — مراجعة عامة + أسئلة</span>
+    </div>
+
+  </div>
+
+</div>
+
+<a href="dashboard.html" class="back">
+  ← العودة إلى لوحة الطالب
+</a>
+
+<footer>
+  رِفَاقُ زَادِ المُفَسِّرِينَ © 2026
+</footer>
+
+</body>
+</html>
