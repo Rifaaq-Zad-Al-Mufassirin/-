@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>تسجيل الدخول</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7f6;
+}
+
+.container{
+  max-width:500px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 4px 18px rgba(0,0,0,.08);
+}
+
+h1{
+  text-align:center;
+  color:#075e54;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin:8px 0 14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:#075e54;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
+
+#message{
+  margin-top:15px;
+  text-align:center;
+  font-weight:bold;
+}
+
+a{
+  display:block;
+  text-align:center;
+  margin-top:18px;
+  color:#075e54;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>تسجيل الدخول</h1>
+
+<input
+  type="email"
+  id="email"
+  placeholder="البريد الإلكتروني">
+
+<input
+  type="password"
+  id="password"
+  placeholder="كلمة المرور">
+
+<button onclick="login()">
+دخول
+</button>
+
+<div id="message"></div>
+
+<a href="register.html">
+إنشاء حساب جديد
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+"https://tzzzspzxalyuraccxtsi.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+
+const supabaseClient =
+supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+async function login(){
+
+  const email =
+    document.getElementById("email")
+      .value.trim();
+
+  const password =
+    document.getElementById("password")
+      .value;
+
+  const message =
+    document.getElementById("message");
+
+
+  if(!email || !password){
+
+    message.style.color="red";
+
+    message.textContent =
+      "Fadlan geli email iyo password.";
+
+    return;
+  }
+
+
+  message.style.color="#075e54";
+
+  message.textContent =
+    "Waxaa la hubinayaa...";
+
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+
+      email:email,
+
+      password:password
+
+    });
+
+
+  if(error){
+
+    message.style.color="red";
+
+    message.textContent =
+      error.message;
+
+    return;
+  }
+
+
+  message.style.color="green";
+
+  message.textContent =
+    "Si guul leh ayaad u gashay.";
+
+
+  setTimeout(()=>{
+
+    window.location.href =
+      "dashboard.html";
+
+  },1000);
+
+}
+
+</script>
+
+</body>
+  </html>
