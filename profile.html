@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الملف الشخصي | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #12372a;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+    .avatar {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: #12372a;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      margin: 0 auto 15px;
+    }
+
+    .name {
+      text-align: center;
+      color: #12372a;
+      margin-bottom: 25px;
+    }
+
+    .info {
+      background: #f5f7fb;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .info strong {
+      display: block;
+      color: #12372a;
+      margin-bottom: 6px;
+    }
+
+    .info span {
+      color: #555;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .section h2 {
+      color: #12372a;
+      font-size: 19px;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      background: white;
+    }
+
+    .privacy {
+      background: #eef7f2;
+      padding: 15px;
+      border-radius: 12px;
+      line-height: 1.7;
+      color: #345;
+    }
+
+    .logout {
+      width: 100%;
+      border: 0;
+      background: #dc3545;
+      color: white;
+      padding: 14px;
+      border-radius: 11px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin: 25px;
+      color: #12372a;
+      text-decoration: none;
+    }
+
+    #message {
+      display: none;
+      text-align: center;
+      color: #176b35;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>👤 الملف الشخصي</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<div class="container">
+
+  <div class="profile-card">
+
+    <div class="avatar">
+      👤
+    </div>
+
+    <h2 class="name">
+      ملف الطالب
+    </h2>
+
+    <div class="info">
+      <strong>الاسم</strong>
+      <span id="fullName">لم يتم تسجيل الاسم بعد</span>
+    </div>
+
+    <div class="info">
+      <strong>الاسم المستعار</strong>
+      <span id="nickname">لم يتم تحديد الاسم المستعار</span>
+    </div>
+
+    <div class="info">
+      <strong>البريد الإلكتروني</strong>
+      <span id="email">لم يتم تسجيل البريد</span>
+    </div>
+
+    <div class="info">
+      <strong>رقم الهاتف</strong>
+      <span id="phone">غير متوفر</span>
+    </div>
+
+
+    <div class="section">
+
+      <h2>🌐 لغة المنصة</h2>
+
+      <select id="language" onchange="changeLanguage()">
+
+        <option value="ar">العربية</option>
+        <option value="so">Soomaali</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="tr">Türkçe</option>
+        <option value="ur">اردو</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="bn">বাংলা</option>
+        <option value="ml">മലയാളം</option>
+        <option value="sw">Kiswahili</option>
+
+      </select>
+
+      <div id="message">
+        تم حفظ اللغة ✅
+      </div>
+
+    </div>
+
+
+    <div class="section">
+
+      <h2>🔒 الخصوصية</h2>
+
+      <div class="privacy">
+
+        الاسم الكامل والبريد الإلكتروني ورقم الهاتف
+        معلومات خاصة ولا تظهر للطلاب الآخرين.
+
+        <br><br>
+
+        في المناقشات الصوتية يظهر الاسم المستعار فقط.
+
+      </div>
+
+    </div>
+
+
+    <button class="logout" onclick="logout()">
+      🚪 تسجيل الخروج
+    </button>
+
+  </div>
+
+</div>
+
+<a href="dashboard.html" class="back">
+  ← العودة إلى لوحة الطالب
+</a>
+
+
+<script>
+
+function changeLanguage() {
+
+  const language =
+    document.getElementById("language").value;
+
+  localStorage.setItem(
+    "rifaaq_language",
+    language
+  );
+
+  document.getElementById("message").style.display =
+    "block";
+
+  setTimeout(() => {
+
+    document.getElementById("message").style.display =
+      "none";
+
+  }, 2000);
+}
+
+
+function loadLanguage() {
+
+  const savedLanguage =
+    localStorage.getItem("rifaaq_language");
+
+  if (savedLanguage) {
+
+    document.getElementById("language").value =
+      savedLanguage;
+
+  }
+}
+
+
+function logout() {
+
+  const confirmLogout =
+    confirm("هل تريد تسجيل الخروج؟");
+
+  if (confirmLogout) {
+
+    alert("تم تسجيل الخروج.");
+
+    window.location.href =
+      "index.html";
+  }
+}
+
+
+loadLanguage();
+
+</
