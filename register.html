@@ -6,7 +6,6 @@
 
   <title>إنشاء حساب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
-  <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -21,45 +20,42 @@
       background: #f5f7f6;
       min-height: 100vh;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       padding: 20px;
     }
 
-    .register-box {
+    .box {
       width: 100%;
       max-width: 450px;
-      background: #ffffff;
+      background: white;
       padding: 30px;
       border-radius: 20px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 35px rgba(0,0,0,.08);
     }
 
-    .logo {
+    h1 {
       text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .logo h1 {
       color: #173f35;
-      font-size: 26px;
+      font-size: 25px;
       margin-bottom: 8px;
     }
 
-    .logo p {
+    .subtitle {
+      text-align: center;
       color: #777;
-      font-size: 14px;
+      margin-bottom: 25px;
     }
 
     .field {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     label {
       display: block;
       margin-bottom: 7px;
-      color: #333;
       font-weight: bold;
+      color: #333;
     }
 
     input {
@@ -69,7 +65,6 @@
       border-radius: 10px;
       font-size: 15px;
       outline: none;
-      background: #fff;
     }
 
     input:focus {
@@ -78,37 +73,35 @@
 
     button {
       width: 100%;
+      border: 0;
       padding: 14px;
-      border: none;
+      margin-top: 8px;
       border-radius: 10px;
       background: #173f35;
       color: white;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 5px;
     }
 
     button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+      opacity: .6;
     }
 
     #message {
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: center;
-      font-size: 14px;
       line-height: 1.7;
+      font-size: 14px;
     }
 
-    .login-link {
+    .login {
       text-align: center;
       margin-top: 20px;
-      color: #555;
-      font-size: 14px;
+      color: #666;
     }
 
-    .login-link a {
+    .login a {
       color: #173f35;
       font-weight: bold;
       text-decoration: none;
@@ -118,315 +111,294 @@
 
 <body>
 
-  <div class="register-box">
+<div class="box">
 
-    <div class="logo">
-      <h1>رِفَاقُ زَادِ المُفَسِّرِينَ</h1>
-      <p>إنشاء حساب جديد</p>
+  <h1>رِفَاقُ زَادِ المُفَسِّرِينَ</h1>
+
+  <p class="subtitle">إنشاء حساب جديد</p>
+
+  <form id="registerForm">
+
+    <div class="field">
+      <label for="fullName">الاسم الكامل</label>
+      <input
+        id="fullName"
+        type="text"
+        placeholder="أدخل اسمك الكامل"
+        required
+      >
     </div>
 
-    <form id="registerForm">
-
-      <div class="field">
-        <label for="fullName">الاسم الكامل</label>
-        <input
-          type="text"
-          id="fullName"
-          placeholder="أدخل اسمك الكامل"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="nickname">اسم المستخدم</label>
-        <input
-          type="text"
-          id="nickname"
-          placeholder="مثال: طالب العلم"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="email">البريد الإلكتروني</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="example@email.com"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="phone">رقم الهاتف</label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="اختياري"
-        >
-      </div>
-
-      <div class="field">
-        <label for="password">كلمة المرور</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="6 أحرف على الأقل"
-          minlength="6"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="confirmPassword">تأكيد كلمة المرور</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          placeholder="أعد كتابة كلمة المرور"
-          minlength="6"
-          required
-        >
-      </div>
-
-      <button type="submit" id="registerButton">
-        إنشاء الحساب
-      </button>
-
-      <div id="message"></div>
-
-    </form>
-
-    <div class="login-link">
-      لديك حساب بالفعل؟
-      <a href="login.html">تسجيل الدخول</a>
+    <div class="field">
+      <label for="nickname">اسم المستخدم</label>
+      <input
+        id="nickname"
+        type="text"
+        placeholder="مثال: طالب العلم"
+        required
+      >
     </div>
 
+    <div class="field">
+      <label for="email">البريد الإلكتروني</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="example@email.com"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="phone">رقم الهاتف</label>
+      <input
+        id="phone"
+        type="tel"
+        placeholder="اختياري"
+      >
+    </div>
+
+    <div class="field">
+      <label for="password">كلمة المرور</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="6 أحرف على الأقل"
+        minlength="6"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">تأكيد كلمة المرور</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        placeholder="أعد كتابة كلمة المرور"
+        minlength="6"
+        required
+      >
+    </div>
+
+    <button id="registerButton" type="submit">
+      إنشاء الحساب
+    </button>
+
+    <div id="message"></div>
+
+  </form>
+
+  <div class="login">
+    لديك حساب بالفعل؟
+    <a href="login.html">تسجيل الدخول</a>
   </div>
 
+</div>
 
-  <script>
+<script>
 
-    // ==========================================
-    // SUPABASE CONNECTION
-    // ==========================================
+  /* ==============================
+     SUPABASE
+  ============================== */
 
-    const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co";
+  const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co";
 
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
 
-
-    const supabaseClient = supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
-
-
-    // ==========================================
-    // REGISTER FORM
-    // ==========================================
-
-    const registerForm =
-      document.getElementById("registerForm");
-
-    const registerButton =
-      document.getElementById("registerButton");
-
-    const message =
-      document.getElementById("message");
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
 
-    registerForm.addEventListener("submit", async function(event) {
+  /* ==============================
+     ELEMENTS
+  ============================== */
 
-      event.preventDefault();
-
-
-      // Get form values
-      const fullName =
-        document.getElementById("fullName").value.trim();
-
-      const nickname =
-        document.getElementById("nickname").value.trim();
-
-      const email =
-        document.getElementById("email").value.trim();
-
-      const phone =
-        document.getElementById("phone").value.trim();
-
-      const password =
-        document.getElementById("password").value;
-
-      const confirmPassword =
-        document.getElementById("confirmPassword").value;
+  const form = document.getElementById("registerForm");
+  const button = document.getElementById("registerButton");
+  const message = document.getElementById("message");
 
 
-      // Clear old message
-      message.textContent = "";
-      message.style.color = "";
+  /* ==============================
+     REGISTER
+  ============================== */
+
+  form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    message.textContent = "";
+    message.style.color = "";
+
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const nickname =
+      document.getElementById("nickname").value.trim();
+
+    const email =
+      document.getElementById("email").value.trim();
+
+    const phone =
+      document.getElementById("phone").value.trim();
+
+    const password =
+      document.getElementById("password").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
 
 
-      // ==========================================
-      // VALIDATION
-      // ==========================================
+    /* ==============================
+       CHECK DATA
+    ============================== */
 
-      if (password !== confirmPassword) {
+    if (!fullName) {
+      showError("يرجى إدخال الاسم الكامل.");
+      return;
+    }
 
-        message.style.color = "red";
+    if (!nickname) {
+      showError("يرجى إدخال اسم المستخدم.");
+      return;
+    }
 
-        message.textContent =
-          "كلمتا المرور غير متطابقتين.";
+    if (!email) {
+      showError("يرجى إدخال البريد الإلكتروني.");
+      return;
+    }
 
-        return;
-      }
+    if (!password) {
+      showError("يرجى إدخال كلمة المرور.");
+      return;
+    }
 
+    if (password.length < 6) {
+      showError("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+      return;
+    }
 
-      if (password.length < 6) {
-
-        message.style.color = "red";
-
-        message.textContent =
-          "كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
-
-        return;
-      }
-
-
-      if (nickname.length < 3) {
-
-        message.style.color = "red";
-
-        message.textContent =
-          "اسم المستخدم يجب أن يحتوي على 3 أحرف على الأقل.";
-
-        return;
-      }
+    if (password !== confirmPassword) {
+      showError("كلمتا المرور غير متطابقتين.");
+      return;
+    }
 
 
-      // Disable button
-      registerButton.disabled = true;
+    /* ==============================
+       BUTTON
+    ============================== */
 
-      registerButton.textContent =
-        "جارٍ إنشاء الحساب...";
+    button.disabled = true;
+    button.textContent = "جارٍ إنشاء الحساب...";
 
 
-      try {
+    try {
 
-        // ==========================================
-        // CREATE SUPABASE AUTH ACCOUNT
-        // ==========================================
+      /* ==============================
+         SUPABASE SIGN UP
+      ============================== */
 
-        const {
-          data,
-          error
-        } = await supabaseClient.auth.signUp({
+      const result = await supabaseClient.auth.signUp({
 
-          email: email,
+        email: email,
 
-          password: password,
+        password: password,
 
-          options: {
+        options: {
 
-            data: {
+          data: {
 
-              full_name: fullName,
+            full_name: fullName,
 
-              nickname: nickname,
+            nickname: nickname,
 
-              phone: phone || null
-
-            }
+            phone: phone || null
 
           }
 
-        });
-
-
-        // Auth error
-        if (error) {
-
-          throw error;
-
         }
 
-
-        // ==========================================
-        // SUCCESS
-        // ==========================================
-
-        message.style.color = "green";
-
-        if (data.session) {
-
-          message.textContent =
-            "تم إنشاء الحساب بنجاح.";
-
-        } else {
-
-          message.textContent =
-            "تم إنشاء الحساب بنجاح. يرجى التحقق من بريدك الإلكتروني لتفعيل الحساب.";
-
-        }
+      });
 
 
-        // Clear form
-        registerForm.reset();
+      const data = result.data;
+      const error = result.error;
 
 
-      } catch (error) {
+      /* ==============================
+         ERROR
+      ============================== */
 
-        console.error(error);
+      if (error) {
+
+        console.error("SUPABASE ERROR:", error);
+
+        showError(
+          "حدث خطأ أثناء إنشاء الحساب: " +
+          error.message
+        );
+
+        return;
+      }
 
 
-        message.style.color = "red";
+      /* ==============================
+         SUCCESS
+      ============================== */
 
+      console.log("ACCOUNT CREATED:", data);
 
-        // User already registered
-        if (
-          error.message &&
-          (
-            error.message.toLowerCase().includes("already registered") ||
-            error.message.toLowerCase().includes("user already registered")
-          )
-        ) {
+      message.style.color = "green";
 
-          message.textContent =
-            "هذا البريد الإلكتروني مسجل بالفعل. استخدم بريداً إلكترونياً آخر.";
+      if (data && data.session) {
 
-        }
+        message.textContent =
+          "تم إنشاء الحساب بنجاح!";
 
-        // Weak password
-        else if (
-          error.message &&
-          error.message.toLowerCase().includes("password")
-        ) {
+      } else {
 
-          message.textContent =
-            "كلمة المرور غير مقبولة. استخدم 6 أحرف أو أكثر.";
-
-        }
-
-        // Other error
-        else {
-
-          message.textContent =
-            "حدث خطأ أثناء إنشاء الحساب: " +
-            (error.message || "خطأ غير معروف");
-
-        }
-
-      } finally {
-
-        registerButton.disabled = false;
-
-        registerButton.textContent =
-          "إنشاء الحساب";
+        message.textContent =
+          "تم إنشاء الحساب بنجاح. يرجى التحقق من بريدك الإلكتروني لتفعيل الحساب.";
 
       }
 
-    });
+      form.reset();
 
-  </script>
+
+    } catch (error) {
+
+      console.error("ERROR:", error);
+
+      showError(
+        "حدث خطأ غير متوقع: " +
+        (error.message || "خطأ غير معروف")
+      );
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "إنشاء الحساب";
+
+    }
+
+  });
+
+
+  /* ==============================
+     ERROR FUNCTION
+  ============================== */
+
+  function showError(text) {
+
+    message.style.color = "red";
+    message.textContent = text;
+
+  }
+
+</script>
 
 </body>
 </html>
