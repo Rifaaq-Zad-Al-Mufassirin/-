@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>مقررات برنامج زاد المفسرين | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+  <title>التفسير | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
   <style>
     * {
@@ -17,19 +18,19 @@
       font-family: Arial, Tahoma, sans-serif;
       background: #f5f7f8;
       color: #17202a;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     header {
       background: #0b6b53;
       color: white;
-      padding: 22px 15px;
+      padding: 25px 15px;
       text-align: center;
     }
 
     header h1 {
-      font-size: 24px;
-      margin-bottom: 6px;
+      font-size: 25px;
+      margin-bottom: 5px;
     }
 
     header p {
@@ -51,90 +52,83 @@
       font-weight: bold;
     }
 
-    .intro {
+    .section-title {
       background: white;
-      padding: 20px;
+      padding: 18px;
       border-radius: 15px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-      text-align: center;
-    }
-
-    .intro h2 {
+      margin: 25px 0 15px;
       color: #0b6b53;
-      margin-bottom: 8px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
     }
 
     .card {
       background: white;
       padding: 20px;
       border-radius: 15px;
-      margin-bottom: 18px;
+      margin-bottom: 15px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.06);
     }
 
     .card h3 {
       color: #0b6b53;
       margin-bottom: 8px;
-      font-size: 20px;
     }
 
     .card p {
-      color: #555;
+      color: #666;
       margin-bottom: 15px;
     }
 
-    .btn {
-      display: inline-block;
-      background: #0b6b53;
-      color: white;
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 9px;
-      border: none;
-      cursor: pointer;
-      font-size: 15px;
+    audio {
+      width: 100%;
+      margin-top: 10px;
     }
 
-    .btn:hover {
-      opacity: 0.9;
+    .ayah {
+      background: #f8faf9;
+      border-right: 4px solid #0b6b53;
+      padding: 18px;
+      border-radius: 10px;
+      margin-bottom: 15px;
     }
 
-    .section-title {
-      margin: 30px 0 15px;
+    .ayah-title {
       color: #0b6b53;
-      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 8px;
     }
 
-    .scholar {
+    .ayah-arabic {
+      font-size: 21px;
+      line-height: 2;
+      margin-bottom: 15px;
+    }
+
+    .tafsir {
       background: white;
+      border: 1px solid #e5e5e5;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .tafsir-title {
+      font-weight: bold;
+      color: #0b6b53;
+      margin-bottom: 7px;
+    }
+
+    .notice {
+      background: #fff;
       padding: 18px;
       border-radius: 15px;
-      margin-bottom: 15px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    }
-
-    .scholar h3 {
-      color: #17202a;
-      margin-bottom: 10px;
-    }
-
-    .audio-note {
+      text-align: center;
       color: #666;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .somali {
-      background: white;
-      padding: 20px;
-      border-radius: 15px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.06);
     }
 
     footer {
       text-align: center;
-      padding: 25px 10px;
+      padding: 30px 10px;
       color: #777;
       font-size: 13px;
     }
@@ -144,7 +138,7 @@
 <body>
 
 <header>
-  <h1>مقررات برنامج زاد المفسرين</h1>
+  <h1>📖 التفسير</h1>
   <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
 </header>
 
@@ -152,102 +146,148 @@
 
   <a href="index.html" class="back">← العودة إلى الرئيسية</a>
 
-  <div class="intro">
-    <h2>📚 مقررات برنامج زاد المفسرين</h2>
-    <p>
-      هذه الصفحة مخصصة لمقررات برنامج زاد المفسرين
-      والمواد العلمية المرتبطة بها.
-    </p>
-  </div>
 
-  <!-- المقررات -->
+  <!-- ========================= -->
+  <!-- 1. TAFSIIRKA CULIMADA -->
+  <!-- ========================= -->
 
-  <h2 class="section-title">📚 المقررات</h2>
+  <h2 class="section-title">
+    🎧 تفسير العلماء
+  </h2>
 
-  <div class="card">
-    <h3>المقرر الأول: علوم القرآن</h3>
-    <p>
-      من كتاب مبادئ في علم أصول التفسير للأستاذ محمد بن أكرم الندوي.
-    </p>
 
-    <!-- PDF-ga dambe ayaan ku xiriirin karnaa -->
-    <button class="btn" onclick="showMessage('علوم القرآن')">
-      فتح المقرر
-    </button>
-  </div>
+  <!-- Sheekh Dirir -->
 
   <div class="card">
-    <h3>المقرر الثاني: المدخل إلى علم التفسير</h3>
-    <p>
-      مقرر تعريفي بمدخل علم التفسير وأصوله.
-    </p>
 
-    <button class="btn" onclick="showMessage('المدخل إلى علم التفسير')">
-      فتح المقرر
-    </button>
-  </div>
-
-
-  <!-- Tafsiirka culimada -->
-
-  <h2 class="section-title">🎧 تفسير العلماء</h2>
-
-  <div class="scholar">
     <h3>🎙️ الشيخ محمد عمر دُرَيْر</h3>
-    <p class="audio-note">
-      دروس وتفسير القرآن الكريم صوتياً.
-    </p>
 
-    <button class="btn" onclick="showMessage('الشيخ محمد عمر دُرَيْر')">
-      الاستماع
-    </button>
-  </div>
-
-  <div class="scholar">
-    <h3>🎙️ الشيخ محمد عبدي أُمال</h3>
-    <p class="audio-note">
-      دروس وتفسير القرآن الكريم صوتياً.
-    </p>
-
-    <button class="btn" onclick="showMessage('الشيخ محمد عبدي أُمال')">
-      الاستماع
-    </button>
-  </div>
-
-  <div class="scholar">
-    <h3>🎙️ الشيخ مصطفى حاج إسماعيل</h3>
-    <p class="audio-note">
-      دروس وتفسير القرآن الكريم صوتياً.
-    </p>
-
-    <button class="btn" onclick="showMessage('الشيخ مصطفى حاج إسماعيل')">
-      الاستماع
-    </button>
-  </div>
-
-
-  <!-- Somali Tafsir -->
-
-  <h2 class="section-title">📖 التفسير باللغة الصومالية</h2>
-
-  <div class="somali">
     <p>
-      Qaybtan waxaa lagu dari doonaa tafsiir qoraal ah oo Af-Soomaali ah
-      marka la helo qoraal la oggol yahay in website-ka lagu isticmaalo.
+      الاستماع إلى دروس تفسير القرآن الكريم.
     </p>
+
+    <audio controls>
+      <source src="" type="audio/mpeg">
+      Browser-kaagu ma taageerayo audio-ga.
+    </audio>
+
+  </div>
+
+
+  <!-- Sheekh Umal -->
+
+  <div class="card">
+
+    <h3>🎙️ الشيخ محمد عبدي أُمال</h3>
+
+    <p>
+      الاستماع إلى دروس تفسير القرآن الكريم.
+    </p>
+
+    <audio controls>
+      <source src="" type="audio/mpeg">
+      Browser-kaagu ma taageerayo audio-ga.
+    </audio>
+
+  </div>
+
+
+  <!-- Sheekh Mustafa -->
+
+  <div class="card">
+
+    <h3>🎙️ الشيخ مصطفى حاج إسماعيل</h3>
+
+    <p>
+      الاستماع إلى دروس تفسير القرآن الكريم.
+    </p>
+
+    <audio controls>
+      <source src="" type="audio/mpeg">
+      Browser-kaagu ma taageerayo audio-ga.
+    </audio>
+
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- 2. TAFSIIRKA SOMALIGA -->
+  <!-- ========================= -->
+
+  <h2 class="section-title">
+    📖 التفسير باللغة الصومالية
+  </h2>
+
+
+  <!-- AYAADDA 1 -->
+
+  <div class="ayah">
+
+    <div class="ayah-title">
+      الآية
+    </div>
+
+    <div class="ayah-arabic">
+      ﴿ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴾
+    </div>
+
+    <div class="tafsir">
+
+      <div class="tafsir-title">
+        Tafsiirka Af-Soomaaliga
+      </div>
+
+      <p>
+        Halkan waxaa lagu soo bandhigi doonaa tafsiirka
+        aayadda oo Af-Soomaali ah.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- AYAADDA 2 -->
+
+  <div class="ayah">
+
+    <div class="ayah-title">
+      الآية
+    </div>
+
+    <div class="ayah-arabic">
+      ﴿ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴾
+    </div>
+
+    <div class="tafsir">
+
+      <div class="tafsir-title">
+        Tafsiirka Af-Soomaaliga
+      </div>
+
+      <p>
+        Halkan waxaa lagu soo bandhigi doonaa tafsiirka
+        aayadda oo Af-Soomaali ah.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- Ogeysiis -->
+
+  <div class="notice">
+    📚 Aayadaha iyo tafsiirkooda Af-Soomaaliga
+    waxaa lagu dari doonaa qaybtaan.
   </div>
 
 </div>
 
+
 <footer>
   © رِفَاقُ زَادِ المُفَسِّرِينَ
 </footer>
-
-<script>
-  function showMessage(name) {
-    alert("Qaybta " + name + " waa diyaar. Codka ama PDF-ga waxaa lagu dari doonaa tallaabada xigta.");
-  }
-</script>
 
 </body>
 </html>
