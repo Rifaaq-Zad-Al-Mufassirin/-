@@ -385,6 +385,16 @@
   }
 
 </script>
-
+<script>
+fetch("PROJECT_URL_KAAGA/rest/v1/")
+  .then(response => {
+    console.log("Supabase response:", response.status);
+    alert("Supabase waa la gaari karaa. Status: " + response.status);
+  })
+  .catch(error => {
+    console.error(error);
+    alert("Supabase lama gaari karo: " + error.message);
+  });
+</script>
 </body>
 </html>
