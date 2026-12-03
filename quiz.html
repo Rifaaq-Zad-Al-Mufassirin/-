@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>الاختبارات | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     * {
@@ -14,95 +17,80 @@
     body {
       margin: 0;
       background: #f5f7fb;
-      color: #222;
     }
 
     header {
       background: #12372a;
       color: white;
-      padding: 22px;
       text-align: center;
+      padding: 25px 15px;
     }
 
     .container {
-      max-width: 850px;
+      max-width: 800px;
       margin: auto;
       padding: 20px;
     }
 
-    .top {
+    .card {
       background: white;
       padding: 20px;
-      border-radius: 15px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .question {
-      background: white;
-      padding: 22px;
-      border-radius: 15px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      margin-bottom: 15px;
       box-shadow: 0 3px 10px rgba(0,0,0,.05);
     }
 
-    .question h3 {
-      margin-bottom: 18px;
-      line-height: 1.7;
+    .question {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #12372a;
     }
 
-    label {
+    .option {
       display: block;
-      background: #f5f7fb;
-      padding: 13px;
-      margin: 9px 0;
+      padding: 12px;
+      border: 1px solid #ddd;
       border-radius: 10px;
+      margin: 8px 0;
       cursor: pointer;
     }
 
-    label:hover {
-      background: #e9eef0;
+    .option:hover {
+      background: #f0f5f2;
     }
 
-    input {
-      margin-left: 8px;
-    }
-
-    .submit {
+    button {
       width: 100%;
+      padding: 14px;
       border: 0;
+      border-radius: 10px;
       background: #12372a;
       color: white;
-      padding: 15px;
-      border-radius: 12px;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
-    }
-
-    .submit:hover {
-      background: #1b513d;
     }
 
     #result {
-      display: none;
-      background: white;
-      margin-top: 20px;
-      padding: 25px;
-      border-radius: 15px;
       text-align: center;
-    }
-
-    .score {
-      font-size: 28px;
+      font-size: 20px;
       font-weight: bold;
       color: #12372a;
-      margin: 10px;
+      margin-top: 20px;
+    }
+
+    .loading,
+    .empty {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
     }
 
     .back {
-      display: inline-block;
-      margin-top: 15px;
-      text-decoration: none;
+      display: block;
+      text-align: center;
+      margin: 25px;
       color: #12372a;
     }
   </style>
@@ -117,132 +105,229 @@
 
 <div class="container">
 
-  <div class="top">
-    <h2>اختبار تجريبي</h2>
-    <p>أجب عن جميع الأسئلة ثم اضغط على زر إرسال الاختبار.</p>
+  <div id="quiz">
+    <div class="loading">
+      جاري تحميل الاختبار...
+    </div>
   </div>
 
-  <form id="quizForm">
-
-    <div class="question">
-      <h3>1. ما المقصود بعلوم القرآن؟</h3>
-
-      <label>
-        <input type="radio" name="q1" value="a">
-        العلوم المتعلقة بالقرآن الكريم
-      </label>
-
-      <label>
-        <input type="radio" name="q1" value="b">
-        علم اللغة فقط
-      </label>
-
-      <label>
-        <input type="radio" name="q1" value="c">
-        علم التاريخ فقط
-      </label>
-    </div>
-
-    <div class="question">
-      <h3>2. التفسير هو بيان معاني القرآن الكريم.</h3>
-
-      <label>
-        <input type="radio" name="q2" value="true">
-        صحيح
-      </label>
-
-      <label>
-        <input type="radio" name="q2" value="false">
-        خطأ
-      </label>
-    </div>
-
-    <div class="question">
-      <h3>3. هل القرآن الكريم كتاب الله؟</h3>
-
-      <label>
-        <input type="radio" name="q3" value="true">
-        صحيح
-      </label>
-
-      <label>
-        <input type="radio" name="q3" value="false">
-        خطأ
-      </label>
-    </div>
-
-    <button class="submit" type="submit">
-      إرسال الاختبار
-    </button>
-
-  </form>
-
-  <div id="result">
-    <h2>🎉 النتيجة</h2>
-
-    <div class="score" id="score"></div>
-
-    <p id="message"></p>
-
-    <a class="back" href="dashboard.html">
-      العودة إلى لوحة الطالب
-    </a>
-  </div>
+  <div id="result"></div>
 
 </div>
 
+<a href="dashboard.html" class="back">
+  ← العودة إلى لوحة الطالب
+</a>
+
+
 <script>
 
-  const quizForm = document.getElementById("quizForm");
-  const result = document.getElementById("result");
-  const scoreElement = document.getElementById("score");
-  const message = document.getElementById("message");
+const SUPABASE_URL =
+  "https://tzzzspzxalyuraccxtsi.supabase.co";
 
-  quizForm.addEventListener("submit", function(event) {
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
 
-    event.preventDefault();
+const supabaseClient =
+  supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
-    let score = 0;
 
-    const answers = {
-      q1: "a",
-      q2: "true",
-      q3: "true"
-    };
+let questions = [];
 
-    for (const question in answers) {
 
-      const selected = document.querySelector(
-        `input[name="${question}"]:checked`
-      );
+/* Load questions */
 
-      if (selected && selected.value === answers[question]) {
-        score++;
-      }
-    }
+async function loadQuiz() {
 
-    const total = Object.keys(answers).length;
-    const percentage = Math.round((score / total) * 100);
+  const box =
+    document.getElementById("quiz");
 
-    scoreElement.textContent =
-      `${score} / ${total} — ${percentage}%`;
+  const { data, error } =
+    await supabaseClient
+      .from("quiz_questions")
+      .select("*")
+      .order("id", {
+        ascending: true
+      });
 
-    if (percentage >= 80) {
-      message.textContent = "ممتاز جداً! 🌟";
-    } else if (percentage >= 50) {
-      message.textContent = "جيد، استمر في المراجعة 📚";
-    } else {
-      message.textContent = "حاول مرة أخرى وراجع الدرس 💪";
-    }
 
-    result.style.display = "block";
+  if (error) {
 
-    window.scrollTo({
-      top: document.body.scrollHeight,
-      behavior: "smooth"
-    });
+    box.innerHTML =
+      `<div class="empty">
+        ❌ ${error.message}
+      </div>`;
+
+    return;
+  }
+
+
+  questions = data || [];
+
+
+  if (questions.length === 0) {
+
+    box.innerHTML =
+      `<div class="empty">
+        لا توجد أسئلة حالياً
+      </div>`;
+
+    return;
+  }
+
+
+  showQuiz();
+}
+
+
+/* Show quiz */
+
+function showQuiz() {
+
+  const box =
+    document.getElementById("quiz");
+
+  box.innerHTML = "";
+
+  questions.forEach((q, index) => {
+
+    const card =
+      document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+
+      <div class="question">
+        ${index + 1}. ${escapeHTML(q.question)}
+      </div>
+
+      ${createOption(q.id, "A", q.option_a)}
+      ${createOption(q.id, "B", q.option_b)}
+      ${createOption(q.id, "C", q.option_c)}
+      ${createOption(q.id, "D", q.option_d)}
+
+    `;
+
+    box.appendChild(card);
 
   });
+
+
+  const button =
+    document.createElement("button");
+
+  button.textContent =
+    "✅ تسليم الاختبار";
+
+  button.onclick =
+    submitQuiz;
+
+  box.appendChild(button);
+}
+
+
+/* Create option */
+
+function createOption(
+  questionId,
+  value,
+  text
+) {
+
+  if (!text) return "";
+
+  return `
+    <label class="option">
+
+      <input
+        type="radio"
+        name="question-${questionId}"
+        value="${value}"
+      >
+
+      ${escapeHTML(text)}
+
+    </label>
+  `;
+}
+
+
+/* Submit */
+
+async function submitQuiz() {
+
+  let score = 0;
+
+  let answered = 0;
+
+
+  questions.forEach(q => {
+
+    const selected =
+      document.querySelector(
+        `input[name="question-${q.id}"]:checked`
+      );
+
+
+    if (selected) {
+
+      answered++;
+
+      if (
+        selected.value.toUpperCase() ===
+        String(q.correct_answer).toUpperCase()
+      ) {
+
+        score++;
+
+      }
+
+    }
+
+  });
+
+
+  const result =
+    document.getElementById("result");
+
+
+  result.innerHTML = `
+    نتيجتك:
+    ${score} / ${questions.length}
+    <br>
+    <small>
+      أجبت على ${answered} سؤال
+    </small>
+  `;
+
+
+  /*
+    Result database-ka waxa lagu kaydin doonaa
+    marka Login/User ID la dhammeeyo.
+  */
+
+}
+
+
+/* Security helper */
+
+function escapeHTML(value) {
+
+  const div =
+    document.createElement("div");
+
+  div.textContent =
+    value || "";
+
+  return div.innerHTML;
+}
+
+
+loadQuiz();
 
 </script>
 
