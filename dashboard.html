@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>لوحة الطالب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #123c2f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 25px auto;
+    }
+
+    .welcome {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+
+    .welcome h2 {
+      margin-bottom: 8px;
+      color: #123c2f;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px 18px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: #123c2f;
+      margin-bottom: 7px;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      color: #777;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>رِفَاقُ زَادِ المُفَسِّرِينَ</h1>
+    <p>لوحة الطالب التعليمية</p>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <h2>مرحباً بك 👋</h2>
+      <p>اختر القسم الذي تريد الدخول إليه.</p>
+    </section>
+
+    <section class="cards">
+
+      <div class="card">
+        <div class="icon">📖</div>
+        <h3>القرآن الكريم</h3>
+        <p>استماع إلى سور القرآن الكريم</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>التفسير</h3>
+        <p>دروس ومواد التفسير</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>الاختبارات</h3>
+        <p>اختبارات وأسئلة للطلاب</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎧</div>
+        <h3>الدروس</h3>
+        <p>الدروس والمواد التعليمية</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎙️</div>
+        <h3>المناقشة الصوتية</h3>
+        <p>تسجيل ومشاركة المناقشات الصوتية</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>تقدمي</h3>
+        <p>متابعة مستوى التعلم والإنجاز</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📅</div>
+        <h3>الحضور</h3>
+        <p>متابعة الحضور والغياب</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>الملف الشخصي</h3>
+        <p>إدارة بيانات الحساب والإعدادات</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 رِفَاقُ زَادِ المُفَسِّرِينَ
+  </footer>
+
+</body>
+</html>
