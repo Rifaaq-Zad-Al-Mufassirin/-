@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الإعدادات | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #12372a;
+      color: white;
+      text-align: center;
+      padding: 24px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .card h2 {
+      color: #12372a;
+      margin-top: 0;
+      font-size: 19px;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: white;
+      font-size: 15px;
+    }
+
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .setting:last-child {
+      border-bottom: 0;
+    }
+
+    .setting p {
+      margin: 4px 0 0;
+      color: #777;
+      font-size: 13px;
+    }
+
+    .switch {
+      width: 48px;
+      height: 26px;
+      position: relative;
+    }
+
+    .switch input {
+      display: none;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: .3s;
+    }
+
+    input:checked + .slider {
+      background: #12372a;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .save {
+      width: 100%;
+      border: 0;
+      background: #12372a;
+      color: white;
+      padding: 14px;
+      border-radius: 11px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #message {
+      display: none;
+      text-align: center;
+      color: #176b35;
+      margin-top: 12px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin: 25px;
+      color: #12372a;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 20px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚙️ الإعدادات</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<div class="container">
+
+  <!-- اللغة -->
+
+  <div class="card">
+
+    <h2>🌐 لغة المنصة</h2>
+
+    <select id="language">
+
+      <option value="ar">العربية</option>
+      <option value="so">Soomaali</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="tr">Türkçe</option>
+      <option value="ur">اردو</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="bn">বাংলা</option>
+      <option value="ml">മലയാളം</option>
+      <option value="sw">Kiswahili</option>
+
+    </select>
+
+  </div>
+
+
+  <!-- الإشعارات -->
+
+  <div class="card">
+
+    <h2>🔔 الإشعارات</h2>
+
+    <div class="setting">
+
+      <div>
+        <strong>إشعارات البرنامج</strong>
+        <p>استقبال أخبار وتنبيهات البرنامج</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="notifications">
+        <span class="slider"></span>
+      </label>
+
+    </div>
+
+    <div class="setting">
+
+      <div>
+        <strong>إشعارات الدروس</strong>
+        <p>تذكير بالدروس والمراجعة</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="lessons">
+        <span class="slider"></span>
+      </label>
+
+    </div>
+
+  </div>
+
+
+  <!-- الخصوصية -->
+
+  <div class="card">
+
+    <h2>🔒 الخصوصية</h2>
+
+    <div class="setting">
+
+      <div>
+        <strong>إخفاء الاسم الكامل</strong>
+        <p>يظهر للطلاب الاسم المستعار فقط</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="privateName" checked>
+        <span class="slider"></span>
+      </label>
+
+    </div>
+
+  </div>
+
+
+  <!-- الميكروفون -->
+
+  <div class="card">
+
+    <h2>🎙️ الميكروفون</h2>
+
+    <div class="setting">
+
+      <div>
+        <strong>السماح بالتسجيل الصوتي</strong>
+        <p>يستخدم للمناقشات الصوتية</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="microphone">
+        <span class="slider"></span>
+      </label>
+
+    </div>
+
+  </div>
+
+
+  <button class="save" onclick="saveSettings()">
+    💾 حفظ الإعدادات
+  </button>
+
+  <div id="message">
+    تم حفظ الإعدادات بنجاح ✅
+  </div>
+
+</div>
+
+<a href="dashboard.html" class="back">
+  ← العودة إلى لوحة الطالب
+</a>
+
+<footer>
+  رِفَاقُ زَادِ المُفَسِّرِينَ © 2026
+</footer>
+
+
+<script>
+
+function saveSettings() {
+
+  const settings = {
+
+    language:
+      document.getElementById("language").value,
+
+    notifications:
+      document.getElementById("notifications").checked,
+
+    lessons:
+      document.getElementById("lessons").checked,
+
+    privateName:
+      document.getElementById("privateName").checked,
+
+    microphone:
+      document.getElementById("microphone").checked
+
+  };
+
+  localStorage.setItem(
+    "rifaaq_settings",
+    JSON.stringify(settings)
+  );
+
+  document.getElementById("message").style.display =
+    "block";
+
+  setTimeout(() => {
+
+    document.getElementById("message").style.display =
+      "none";
+
+  }, 2000);
+}
+
+
+function loadSettings() {
+
+  const saved =
+    localStorage.getItem("rifaaq_settings");
+
+  if (!saved) return;
+
+  const settings =
+    JSON.parse(saved);
+
+  document.getElementById("language").value =
+    settings.language || "ar";
+
+  document.getElementById("notifications").checked =
+    settings.notifications || false;
+
+  document.getElementById("lessons").checked =
+    settings.lessons || false;
+
+  document.getElementById("privateName").checked =
+    settings.privateName !== false;
+
+  document.getElementById("microphone").checked =
+    settings.microphone || false;
+}
+
+
+loadSettings();
+
+</script>
+
+</body>
+</html>
