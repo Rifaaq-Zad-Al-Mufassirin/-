@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الحضور | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #12372a;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .date-box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .date-box input {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .student {
+      background: white;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .name {
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .present {
+      background: #dff5e7;
+      color: #176b35;
+    }
+
+    .absent {
+      background: #f8dddd;
+      color: #a32121;
+    }
+
+    .active-present {
+      background: #198754;
+      color: white;
+    }
+
+    .active-absent {
+      background: #dc3545;
+      color: white;
+    }
+
+    .save {
+      width: 100%;
+      border: 0;
+      background: #12372a;
+      color: white;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 17px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    #message {
+      display: none;
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 15px;
+      text-align: center;
+      color: #176b35;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #12372a;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .student {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📅 سجل الحضور</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<div class="container">
+
+  <div class="date-box">
+    <h2>تاريخ الحضور</h2>
+
+    <input
+      type="date"
+      id="attendanceDate"
+    >
+  </div>
+
+  <div id="students"></div>
+
+  <button class="save" onclick="saveAttendance()">
+    💾 حفظ الحضور
+  </button>
+
+  <div id="message">
+    تم حفظ سجل الحضور بنجاح ✅
+  </div>
+
+  <a href="dashboard.html" class="back">
+    ← العودة إلى لوحة الطالب
+  </a>
+
+</div>
+
+<script>
+
+const students = [
+  "Drs Smile",
+  "Dr Apdalla",
+  "Jannah",
+  "Safia",
+  "Abdi Hajji",
+  "Yaxya",
+  "Ibtihaal",
+  "Eliza",
+  "Sheyma",
+  "Muntasir"
+];
+
+const attendance = {};
+
+const today = new Date().toISOString().split("T")[0];
+
+document.getElementById("attendanceDate").value = today;
+
+const studentsContainer = document.getElementById("students");
+
+students.forEach((student, index) => {
+
+  attendance[index] = "";
+
+  const div = document.createElement("div");
+
+  div.className = "student";
+
+  div.innerHTML = `
+    <div class="name">${student}</div>
+
+    <div class="buttons">
+
+      <button
+        class="btn present"
+        id="present-${index}"
+        onclick="setAttendance(${index}, 'present')">
+        ✅ حاضر
+      </button>
+
+      <button
+        class="btn absent"
+        id="absent-${index}"
+        onclick="setAttendance(${index}, 'absent')">
+        ❌ غائب
+      </button>
+
+    </div>
+  `;
+
+  studentsContainer.appendChild(div);
+
+});
+
+
+function setAttendance(index, status) {
+
+  attendance[index] = status;
+
+  const presentButton =
+    document.getElementById(`present-${index}`);
+
+  const absentButton =
+    document.getElementById(`absent-${index}`);
+
+  presentButton.classList.remove("active-present");
+  absentButton.classList.remove("active-absent");
+
+  if (status === "present") {
+    presentButton.classList.add("active-present");
+  }
+
+  if (status === "absent") {
+    absentButton.classList.add("active-absent");
+  }
+}
+
+
+function saveAttendance() {
+
+  const date =
+    document.getElementById("attendanceDate").value;
+
+  let incomplete = false;
+
+  students.forEach((student, index) => {
+
+    if (!attendance[index]) {
+      incomplete = true;
+    }
+
+  });
+
+  if (incomplete) {
+
+    alert("Fadlan dooro حاضر ama غائب dhammaan ardayda.");
+
+    return;
+  }
+
+  const record = {
+    date: date,
+    students: students.map((student, index) => ({
+      name: student,
+      status: attendance[index]
+    }))
+  };
+
+  localStorage.setItem(
+    "rifaaq_attendance_" + date,
+    JSON.stringify(record)
+  );
+
+  document.getElementById("message").style.display = "block";
+
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: "smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
