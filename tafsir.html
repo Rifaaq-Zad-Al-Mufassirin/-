@@ -4,126 +4,139 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>التفسير | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+  <title>مقررات برنامج زاد المفسرين | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
   <style>
     * {
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      background: #f5f7fb;
-      color: #222;
+      font-family: Arial, Tahoma, sans-serif;
+      background: #f5f7f8;
+      color: #17202a;
+      line-height: 1.7;
     }
 
     header {
-      background: #123c2f;
+      background: #0b6b53;
       color: white;
+      padding: 22px 15px;
       text-align: center;
-      padding: 25px 15px;
     }
 
     header h1 {
-      margin: 0 0 8px;
-      font-size: 25px;
+      font-size: 24px;
+      margin-bottom: 6px;
     }
 
     header p {
-      margin: 0;
+      font-size: 14px;
+      opacity: 0.9;
     }
 
     .container {
       width: 92%;
-      max-width: 950px;
+      max-width: 900px;
       margin: 25px auto;
     }
 
     .back {
       display: inline-block;
       margin-bottom: 20px;
-      color: #123c2f;
+      color: #0b6b53;
       text-decoration: none;
       font-weight: bold;
     }
 
     .intro {
       background: white;
-      padding: 22px;
-      border-radius: 16px;
-      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      padding: 20px;
+      border-radius: 15px;
       margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      text-align: center;
     }
 
     .intro h2 {
-      color: #123c2f;
-      margin-top: 0;
-    }
-
-    .search {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 16px;
-      margin-top: 15px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      color: #0b6b53;
+      margin-bottom: 8px;
     }
 
     .card {
       background: white;
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 3px 12px rgba(0,0,0,.07);
-    }
-
-    .icon {
-      font-size: 38px;
-      margin-bottom: 10px;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
     }
 
     .card h3 {
-      color: #123c2f;
-      margin: 8px 0;
+      color: #0b6b53;
+      margin-bottom: 8px;
+      font-size: 20px;
     }
 
     .card p {
-      color: #666;
-      line-height: 1.7;
-      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
     }
 
-    .open-btn {
-      width: 100%;
-      margin-top: 15px;
-      padding: 12px;
-      border: 0;
-      border-radius: 10px;
-      background: #123c2f;
+    .btn {
+      display: inline-block;
+      background: #0b6b53;
       color: white;
-      font-size: 15px;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: none;
       cursor: pointer;
+      font-size: 15px;
     }
 
-    .message {
-      display: none;
-      background: #f1f5f3;
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .section-title {
+      margin: 30px 0 15px;
+      color: #0b6b53;
+      font-size: 22px;
+    }
+
+    .scholar {
+      background: white;
       padding: 18px;
-      margin-top: 20px;
-      border-radius: 12px;
-      line-height: 1.8;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .scholar h3 {
+      color: #17202a;
+      margin-bottom: 10px;
+    }
+
+    .audio-note {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .somali {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
     }
 
     footer {
       text-align: center;
-      padding: 30px;
+      padding: 25px 10px;
       color: #777;
+      font-size: 13px;
     }
   </style>
 </head>
@@ -131,119 +144,109 @@
 <body>
 
 <header>
-  <h1>📚 التفسير</h1>
+  <h1>مقررات برنامج زاد المفسرين</h1>
   <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
 </header>
 
-<main class="container">
+<div class="container">
 
-  <a class="back" href="dashboard.html">
-    ← العودة إلى لوحة الطالب
-  </a>
+  <a href="index.html" class="back">← العودة إلى الرئيسية</a>
 
-  <section class="intro">
-    <h2>مرحباً بك في قسم التفسير</h2>
-
+  <div class="intro">
+    <h2>📚 مقررات برنامج زاد المفسرين</h2>
     <p>
-      هنا ستجد مواد ودروس التفسير التي سيتم إضافتها إلى المنصة.
+      هذه الصفحة مخصصة لمقررات برنامج زاد المفسرين
+      والمواد العلمية المرتبطة بها.
+    </p>
+  </div>
+
+  <!-- المقررات -->
+
+  <h2 class="section-title">📚 المقررات</h2>
+
+  <div class="card">
+    <h3>المقرر الأول: علوم القرآن</h3>
+    <p>
+      من كتاب مبادئ في علم أصول التفسير للأستاذ محمد بن أكرم الندوي.
     </p>
 
-    <input
-      class="search"
-      id="search"
-      type="search"
-      placeholder="🔎 ابحث في أقسام التفسير..."
-    >
-  </section>
+    <!-- PDF-ga dambe ayaan ku xiriirin karnaa -->
+    <button class="btn" onclick="showMessage('علوم القرآن')">
+      فتح المقرر
+    </button>
+  </div>
 
-  <section class="cards" id="cards">
+  <div class="card">
+    <h3>المقرر الثاني: المدخل إلى علم التفسير</h3>
+    <p>
+      مقرر تعريفي بمدخل علم التفسير وأصوله.
+    </p>
 
-    <article class="card">
-      <div class="icon">📖</div>
-      <h3>مدخل علوم التفسير</h3>
-      <p>
-        دروس ومعلومات أساسية تساعد الطالب على فهم علوم التفسير.
-      </p>
+    <button class="btn" onclick="showMessage('المدخل إلى علم التفسير')">
+      فتح المقرر
+    </button>
+  </div>
 
-      <button class="open-btn" onclick="showMessage('مدخل علوم التفسير')">
-        فتح القسم
-      </button>
-    </article>
 
-    <article class="card">
-      <div class="icon">📚</div>
-      <h3>تفسير القرآن الكريم</h3>
-      <p>
-        قسم مخصص لدروس تفسير آيات وسور القرآن الكريم.
-      </p>
+  <!-- Tafsiirka culimada -->
 
-      <button class="open-btn" onclick="showMessage('تفسير القرآن الكريم')">
-        فتح القسم
-      </button>
-    </article>
+  <h2 class="section-title">🎧 تفسير العلماء</h2>
 
-    <article class="card">
-      <div class="icon">🎓</div>
-      <h3>تفسير الشيخ دُرَيْر</h3>
-      <p>
-        دروس التفسير الخاصة بالشيخ دُرَيْر سيتم تنظيمها هنا.
-      </p>
+  <div class="scholar">
+    <h3>🎙️ الشيخ محمد عمر دُرَيْر</h3>
+    <p class="audio-note">
+      دروس وتفسير القرآن الكريم صوتياً.
+    </p>
 
-      <button class="open-btn" onclick="showMessage('تفسير الشيخ دُرَيْر')">
-        فتح القسم
-      </button>
-    </article>
+    <button class="btn" onclick="showMessage('الشيخ محمد عمر دُرَيْر')">
+      الاستماع
+    </button>
+  </div>
 
-  </section>
+  <div class="scholar">
+    <h3>🎙️ الشيخ محمد عبدي أُمال</h3>
+    <p class="audio-note">
+      دروس وتفسير القرآن الكريم صوتياً.
+    </p>
 
-  <div class="message" id="message"></div>
+    <button class="btn" onclick="showMessage('الشيخ محمد عبدي أُمال')">
+      الاستماع
+    </button>
+  </div>
 
-</main>
+  <div class="scholar">
+    <h3>🎙️ الشيخ مصطفى حاج إسماعيل</h3>
+    <p class="audio-note">
+      دروس وتفسير القرآن الكريم صوتياً.
+    </p>
+
+    <button class="btn" onclick="showMessage('الشيخ مصطفى حاج إسماعيل')">
+      الاستماع
+    </button>
+  </div>
+
+
+  <!-- Somali Tafsir -->
+
+  <h2 class="section-title">📖 التفسير باللغة الصومالية</h2>
+
+  <div class="somali">
+    <p>
+      Qaybtan waxaa lagu dari doonaa tafsiir qoraal ah oo Af-Soomaali ah
+      marka la helo qoraal la oggol yahay in website-ka lagu isticmaalo.
+    </p>
+  </div>
+
+</div>
 
 <footer>
-  © 2026 رِفَاقُ زَادِ المُفَسِّرِينَ
+  © رِفَاقُ زَادِ المُفَسِّرِينَ
 </footer>
 
 <script>
-
-  const search = document.getElementById("search");
-  const cards = document.querySelectorAll(".card");
-
-  search.addEventListener("input", function() {
-
-    const text = search.value.trim().toLowerCase();
-
-    cards.forEach(function(card) {
-
-      const content = card.textContent.toLowerCase();
-
-      if (content.includes(text)) {
-        card.style.display = "";
-      } else {
-        card.style.display = "none";
-      }
-
-    });
-
-  });
-
-  function showMessage(section) {
-
-    const message = document.getElementById("message");
-
-    message.style.display = "block";
-
-    message.innerHTML =
-      "<strong>" + section + "</strong><br>" +
-      "هذا القسم جاهز لاستقبال الدروس والمواد التعليمية. " +
-      "سيتم إضافة المحتوى الحقيقي لاحقاً.";
-
-    message.scrollIntoView({
-      behavior: "smooth"
-    });
-
+  function showMessage(name) {
+    alert("Qaybta " + name + " waa diyaar. Codka ama PDF-ga waxaa lagu dari doonaa tallaabada xigta.");
   }
-
 </script>
 
 </body>
