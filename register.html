@@ -1,401 +1,237 @@
-ه<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>إنشاء حساب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+<title>إنشاء حساب</title>
 
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+*{box-sizing:border-box}
 
-    body {
-      margin: 0;
-      font-family: Arial, Tahoma, sans-serif;
-      background: #f4f7f5;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7f6;
+}
 
-    .box {
-      width: 100%;
-      max-width: 450px;
-      background: white;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.08);
-    }
+.container{
+  max-width:500px;
+  margin:40px auto;
+  padding:20px;
+}
 
-    h1 {
-      text-align: center;
-      color: #173f35;
-      font-size: 25px;
-      margin: 0 0 8px;
-    }
+.card{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 4px 18px rgba(0,0,0,.08);
+}
 
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin: 0 0 25px;
-    }
+h1{
+  text-align:center;
+  color:#075e54;
+}
 
-    .field {
-      margin-bottom: 15px;
-    }
+input{
+  width:100%;
+  padding:14px;
+  margin:8px 0 14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:16px;
+}
 
-    label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 7px;
-      color: #333;
-    }
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:#075e54;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
 
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
-    }
+#message{
+  margin-top:15px;
+  text-align:center;
+  font-weight:bold;
+}
 
-    input:focus {
-      border-color: #173f35;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 5px;
-      border: none;
-      border-radius: 10px;
-      background: #173f35;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-    }
-
-    #message {
-      margin-top: 18px;
-      text-align: center;
-      line-height: 1.8;
-      font-size: 14px;
-    }
-
-    .login {
-      text-align: center;
-      margin-top: 20px;
-      color: #666;
-    }
-
-    .login a {
-      color: #173f35;
-      font-weight: bold;
-      text-decoration: none;
-    }
-  </style>
+a{
+  display:block;
+  text-align:center;
+  margin-top:18px;
+  color:#075e54;
+}
+</style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="container">
 
-  <h1>رِفَاقُ زَادِ المُفَسِّرِينَ</h1>
+<div class="card">
 
-  <p class="subtitle">إنشاء حساب جديد</p>
+<h1>إنشاء حساب</h1>
 
-  <form id="registerForm">
+<input
+  type="text"
+  id="full_name"
+  placeholder="الاسم الكامل">
 
-    <div class="field">
-      <label>الاسم الكامل</label>
-      <input
-        id="fullName"
-        type="text"
-        placeholder="أدخل اسمك الكامل"
-        required
-      >
-    </div>
+<input
+  type="text"
+  id="nickname"
+  placeholder="الاسم المستعار">
 
-    <div class="field">
-      <label>اسم المستخدم</label>
-      <input
-        id="nickname"
-        type="text"
-        placeholder="مثال: طالب العلم"
-        required
-      >
-    </div>
+<input
+  type="tel"
+  id="phone"
+  placeholder="رقم الهاتف">
 
-    <div class="field">
-      <label>البريد الإلكتروني</label>
-      <input
-        id="email"
-        type="email"
-        placeholder="example@email.com"
-        required
-      >
-    </div>
+<input
+  type="email"
+  id="email"
+  placeholder="البريد الإلكتروني">
 
-    <div class="field">
-      <label>رقم الهاتف</label>
-      <input
-        id="phone"
-        type="tel"
-        placeholder="اختياري"
-      >
-    </div>
+<input
+  type="password"
+  id="password"
+  placeholder="كلمة المرور">
 
-    <div class="field">
-      <label>كلمة المرور</label>
-      <input
-        id="password"
-        type="password"
-        placeholder="6 أحرف على الأقل"
-        minlength="6"
-        required
-      >
-    </div>
+<button onclick="register()">
+إنشاء الحساب
+</button>
 
-    <div class="field">
-      <label>تأكيد كلمة المرور</label>
-      <input
-        id="confirmPassword"
-        type="password"
-        placeholder="أعد كتابة كلمة المرور"
-        minlength="6"
-        required
-      >
-    </div>
+<div id="message"></div>
 
-    <button id="registerButton" type="submit">
-      إنشاء الحساب
-    </button>
+<a href="login.html">
+لديك حساب؟ تسجيل الدخول
+</a>
 
-    <div id="message"></div>
-
-  </form>
-
-  <div class="login">
-    لديك حساب بالفعل؟
-    <a href="login.html">تسجيل الدخول</a>
-  </div>
+</div>
 
 </div>
 
 <script>
 
-  /* =================================
-     SUPABASE
-     ================================= */
+const SUPABASE_URL =
+"https://tzzzspzxalyuraccxtsi.supabase.co";
 
-  const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co";
+const SUPABASE_KEY =
+"sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
 
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+const supabaseClient =
+supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 
-  /* =================================
-     CREATE SUPABASE CLIENT
-     ================================= */
+async function register(){
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
+  const full_name =
+    document.getElementById("full_name").value.trim();
 
+  const nickname =
+    document.getElementById("nickname").value.trim();
 
-  /* =================================
-     FORM
-     ================================= */
+  const phone =
+    document.getElementById("phone").value.trim();
 
-  const form = document.getElementById("registerForm");
-  const button = document.getElementById("registerButton");
-  const message = document.getElementById("message");
+  const email =
+    document.getElementById("email").value.trim();
 
+  const password =
+    document.getElementById("password").value;
 
-  form.addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+  const message =
+    document.getElementById("message");
 
-    message.textContent = "";
-    message.style.color = "";
 
-    const fullName =
-      document.getElementById("fullName").value.trim();
+  if(
+    !full_name ||
+    !nickname ||
+    !email ||
+    !password
+  ){
 
-    const nickname =
-      document.getElementById("nickname").value.trim();
+    message.style.color="red";
 
-    const email =
-      document.getElementById("email").value.trim();
+    message.textContent =
+      "Fadlan buuxi dhammaan meelaha muhiimka ah.";
 
-    const phone =
-      document.getElementById("phone").value.trim();
-
-    const password =
-      document.getElementById("password").value;
-
-    const confirmPassword =
-      document.getElementById("confirmPassword").value;
-
-
-    /* =================================
-       VALIDATION
-       ================================= */
-
-    if (fullName === "") {
-      showError("يرجى إدخال الاسم الكامل.");
-      return;
-    }
-
-    if (nickname === "") {
-      showError("يرجى إدخال اسم المستخدم.");
-      return;
-    }
-
-    if (email === "") {
-      showError("يرجى إدخال البريد الإلكتروني.");
-      return;
-    }
-
-    if (password.length < 6) {
-      showError("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      showError("كلمتا المرور غير متطابقتين.");
-      return;
-    }
-
-
-    /* =================================
-       LOADING
-       ================================= */
-
-    button.disabled = true;
-    button.textContent = "جارٍ إنشاء الحساب...";
-
-
-    try {
-
-      /* =================================
-         SUPABASE SIGN UP
-         ================================= */
-
-      const { data, error } =
-        await supabaseClient.auth.signUp({
-
-          email: email,
-
-          password: password,
-
-          options: {
-
-            data: {
-              full_name: fullName,
-              nickname: nickname,
-              phone: phone || null
-            }
-
-          }
-
-        });
-
-
-      /* =================================
-         SUPABASE ERROR
-         ================================= */
-
-      if (error) {
-
-        console.error(error);
-
-        showError(
-          "حدث خطأ أثناء إنشاء الحساب:\n" +
-          error.message
-        );
-
-        return;
-      }
-
-
-      /* =================================
-         SUCCESS
-         ================================= */
-
-      message.style.color = "green";
-
-      if (data.session) {
-
-        message.textContent =
-          "تم إنشاء الحساب بنجاح.";
-
-      } else {
-
-        message.textContent =
-          "تم إنشاء الحساب بنجاح. يرجى التحقق من بريدك الإلكتروني لتفعيل الحساب.";
-
-      }
-
-      form.reset();
-
-
-    } catch (error) {
-
-      console.error(error);
-
-      showError(
-        "تعذر الاتصال بالخادم:\n" +
-        error.message
-      );
-
-    } finally {
-
-      button.disabled = false;
-      button.textContent = "إنشاء الحساب";
-
-    }
-
-  });
-
-
-  /* =================================
-     ERROR MESSAGE
-     ================================= */
-
-  function showError(text) {
-
-    message.style.color = "red";
-    message.style.whiteSpace = "pre-line";
-    message.textContent = text;
-
+    return;
   }
 
+
+  if(password.length < 6){
+
+    message.style.color="red";
+
+    message.textContent =
+      "Password-ku waa inuu ugu yaraan 6 xaraf noqdaa.";
+
+    return;
+  }
+
+
+  message.style.color="#075e54";
+
+  message.textContent =
+    "Account-ka waa la sameynayaa...";
+
+
+  const { data, error } =
+    await supabaseClient.auth.signUp({
+
+      email:email,
+
+      password:password,
+
+      options:{
+        data:{
+          full_name:full_name,
+          nickname:nickname,
+          phone:phone
+        }
+      }
+
+    });
+
+
+  if(error){
+
+    message.style.color="red";
+
+    message.textContent =
+      error.message;
+
+    return;
+  }
+
+
+  message.style.color="green";
+
+  message.textContent =
+    "Account-ka waa la sameeyay. Hadda waad geli kartaa.";
+
+
+  setTimeout(()=>{
+
+    window.location.href =
+      "login.html";
+
+  },1500);
+
+}
+
 </script>
-  
-<script>
-fetch("PROJECT_URL_KAAGA/rest/v1/")
-  .then(response => {
-    console.log("Supabase response:", response.status);
-    alert("Supabase waa la gaari karaa. Status: " + response.status);
-  })
-  .catch(error => {
-    console.error(error);
-    alert("Supabase lama gaari karo: " + error.message);
-  });
-</script>
+
 </body>
 </html>
