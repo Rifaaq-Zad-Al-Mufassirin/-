@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الطلاب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #12372a;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .info {
+      background: white;
+      padding: 18px;
+      border-radius: 15px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .info strong {
+      color: #12372a;
+      font-size: 25px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .student {
+      background: white;
+      padding: 18px;
+      border-radius: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .student h3 {
+      margin: 0 0 8px;
+      color: #12372a;
+    }
+
+    .student p {
+      margin: 5px 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #176b35;
+      font-size: 13px;
+    }
+
+    .empty {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      color: #777;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin: 25px;
+      color: #12372a;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 20px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>👥 الطلاب</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<div class="container">
+
+  <div class="info">
+    <div>عدد الطلاب المسجلين</div>
+    <strong id="studentCount">10</strong>
+  </div>
+
+  <input
+    type="text"
+    id="search"
+    class="search"
+    placeholder="🔎 البحث عن طالب..."
+    oninput="searchStudents()"
+  >
+
+  <div id="studentsList"></div>
+
+</div>
+
+<a href="admin.html" class="back">
+  ← العودة إلى لوحة الإدارة
+</a>
+
+<footer>
+  رِفَاقُ زَادِ المُفَسِّرِينَ © 2026
+</footer>
+
+
+<script>
+
+const students = [
+
+  {
+    name: "Drs Smile",
+    nickname: "Drs Smile",
+    status: "حاضر"
+  },
+
+  {
+    name: "Dr Apdalla",
+    nickname: "Dr Apdalla",
+    status: "حاضر"
+  },
+
+  {
+    name: "Jannah",
+    nickname: "Jannah",
+    status: "حاضر"
+  },
+
+  {
+    name: "Safia",
+    nickname: "Safia",
+    status: "حاضر"
+  },
+
+  {
+    name: "Abdi Hajji",
+    nickname: "Abdi Hajji",
+    status: "حاضر"
+  },
+
+  {
+    name: "Yaxya",
+    nickname: "Yaxya",
+    status: "حاضر"
+  },
+
+  {
+    name: "Ibtihaal",
+    nickname: "Ibtihaal",
+    status: "حاضر"
+  },
+
+  {
+    name: "Eliza",
+    nickname: "Eliza",
+    status: "غائب"
+  },
+
+  {
+    name: "Sheyma",
+    nickname: "Sheyma",
+    status: "حاضر"
+  },
+
+  {
+    name: "Muntasir",
+    nickname: "Muntasir",
+    status: "حاضر"
+  }
+
+];
+
+
+function showStudents(list) {
+
+  const container =
+    document.getElementById("studentsList");
+
+  container.innerHTML = "";
+
+  if (list.length === 0) {
+
+    container.innerHTML =
+      `<div class="empty">لم يتم العثور على الطالب</div>`;
+
+    return;
+  }
+
+  list.forEach(student => {
+
+    const div =
+      document.createElement("div");
+
+    div.className = "student";
+
+    div.innerHTML = `
+      <h3>👤 ${student.nickname}</h3>
+      <p>الاسم: ${student.name}</p>
+      <span class="status">
+        ${student.status === "حاضر"
+          ? "🟢 حاضر"
+          : "🔴 غائب"}
+      </span>
+    `;
+
+    container.appendChild(div);
+
+  });
+
+}
+
+
+function searchStudents() {
+
+  const value =
+    document
+      .getElementById("search")
+      .value
+      .toLowerCase();
+
+  const filtered =
+    students.filter(student =>
+      student.name.toLowerCase().includes(value) ||
+      student.nickname.toLowerCase().includes(value)
+    );
+
+  showStudents(filtered);
+
+}
+
+
+document.getElementById("studentCount").textContent =
+  students.length;
+
+showStudents(students);
+
+</script>
+
+</body>
+</html>
