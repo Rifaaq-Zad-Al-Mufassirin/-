@@ -6,22 +6,22 @@
 
   <title>إنشاء حساب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
+  <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
+      margin: 0;
       font-family: Arial, Tahoma, sans-serif;
-      background: #f5f7f6;
+      background: #f4f7f5;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 20px;
     }
 
@@ -31,20 +31,20 @@
       background: white;
       padding: 30px;
       border-radius: 20px;
-      box-shadow: 0 10px 35px rgba(0,0,0,.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
     }
 
     h1 {
       text-align: center;
       color: #173f35;
       font-size: 25px;
-      margin-bottom: 8px;
+      margin: 0 0 8px;
     }
 
     .subtitle {
       text-align: center;
       color: #777;
-      margin-bottom: 25px;
+      margin: 0 0 25px;
     }
 
     .field {
@@ -53,8 +53,8 @@
 
     label {
       display: block;
-      margin-bottom: 7px;
       font-weight: bold;
+      margin-bottom: 7px;
       color: #333;
     }
 
@@ -73,9 +73,9 @@
 
     button {
       width: 100%;
-      border: 0;
       padding: 14px;
-      margin-top: 8px;
+      margin-top: 5px;
+      border: none;
       border-radius: 10px;
       background: #173f35;
       color: white;
@@ -91,7 +91,7 @@
     #message {
       margin-top: 18px;
       text-align: center;
-      line-height: 1.7;
+      line-height: 1.8;
       font-size: 14px;
     }
 
@@ -120,7 +120,7 @@
   <form id="registerForm">
 
     <div class="field">
-      <label for="fullName">الاسم الكامل</label>
+      <label>الاسم الكامل</label>
       <input
         id="fullName"
         type="text"
@@ -130,7 +130,7 @@
     </div>
 
     <div class="field">
-      <label for="nickname">اسم المستخدم</label>
+      <label>اسم المستخدم</label>
       <input
         id="nickname"
         type="text"
@@ -140,7 +140,7 @@
     </div>
 
     <div class="field">
-      <label for="email">البريد الإلكتروني</label>
+      <label>البريد الإلكتروني</label>
       <input
         id="email"
         type="email"
@@ -150,7 +150,7 @@
     </div>
 
     <div class="field">
-      <label for="phone">رقم الهاتف</label>
+      <label>رقم الهاتف</label>
       <input
         id="phone"
         type="tel"
@@ -159,7 +159,7 @@
     </div>
 
     <div class="field">
-      <label for="password">كلمة المرور</label>
+      <label>كلمة المرور</label>
       <input
         id="password"
         type="password"
@@ -170,7 +170,7 @@
     </div>
 
     <div class="field">
-      <label for="confirmPassword">تأكيد كلمة المرور</label>
+      <label>تأكيد كلمة المرور</label>
       <input
         id="confirmPassword"
         type="password"
@@ -195,16 +195,20 @@
 
 </div>
 
-<scr
+<script>
 
-  /* ==============================
+  /* =================================
      SUPABASE
-  ============================== */
+     ================================= */
 
-  const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co/rest/v1/";
+  const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co";
 
-  const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+
+
+  /* =================================
+     CREATE SUPABASE CLIENT
+     ================================= */
 
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -212,23 +216,18 @@
   );
 
 
-  /* ==============================
-     ELEMENTS
-  ============================== */
+  /* =================================
+     FORM
+     ================================= */
 
   const form = document.getElementById("registerForm");
   const button = document.getElementById("registerButton");
   const message = document.getElementById("message");
 
 
-  /* ==============================
-     REGISTER
-  ============================== */
-
-  form.addEventListener("submit", async function (event) {
+  form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
-    event.stopPropagation();
 
     message.textContent = "";
     message.style.color = "";
@@ -252,27 +251,22 @@
       document.getElementById("confirmPassword").value;
 
 
-    /* ==============================
-       CHECK DATA
-    ============================== */
+    /* =================================
+       VALIDATION
+       ================================= */
 
-    if (!fullName) {
+    if (fullName === "") {
       showError("يرجى إدخال الاسم الكامل.");
       return;
     }
 
-    if (!nickname) {
+    if (nickname === "") {
       showError("يرجى إدخال اسم المستخدم.");
       return;
     }
 
-    if (!email) {
+    if (email === "") {
       showError("يرجى إدخال البريد الإلكتروني.");
-      return;
-    }
-
-    if (!password) {
-      showError("يرجى إدخال كلمة المرور.");
       return;
     }
 
@@ -287,9 +281,9 @@
     }
 
 
-    /* ==============================
-       BUTTON
-    ============================== */
+    /* =================================
+       LOADING
+       ================================= */
 
     button.disabled = true;
     button.textContent = "جارٍ إنشاء الحساب...";
@@ -297,47 +291,40 @@
 
     try {
 
-      /* ==============================
+      /* =================================
          SUPABASE SIGN UP
-      ============================== */
+         ================================= */
 
-      const result = await supabaseClient.auth.signUp({
+      const { data, error } =
+        await supabaseClient.auth.signUp({
 
-        email: email,
+          email: email,
 
-        password: password,
+          password: password,
 
-        options: {
+          options: {
 
-          data: {
-
-            full_name: fullName,
-
-            nickname: nickname,
-
-            phone: phone || null
+            data: {
+              full_name: fullName,
+              nickname: nickname,
+              phone: phone || null
+            }
 
           }
 
-        }
-
-      });
+        });
 
 
-      const data = result.data;
-      const error = result.error;
-
-
-      /* ==============================
-         ERROR
-      ============================== */
+      /* =================================
+         SUPABASE ERROR
+         ================================= */
 
       if (error) {
 
-        console.error("SUPABASE ERROR:", error);
+        console.error(error);
 
         showError(
-          "حدث خطأ أثناء إنشاء الحساب: " +
+          "حدث خطأ أثناء إنشاء الحساب:\n" +
           error.message
         );
 
@@ -345,18 +332,16 @@
       }
 
 
-      /* ==============================
+      /* =================================
          SUCCESS
-      ============================== */
-
-      console.log("ACCOUNT CREATED:", data);
+         ================================= */
 
       message.style.color = "green";
 
-      if (data && data.session) {
+      if (data.session) {
 
         message.textContent =
-          "تم إنشاء الحساب بنجاح!";
+          "تم إنشاء الحساب بنجاح.";
 
       } else {
 
@@ -370,11 +355,11 @@
 
     } catch (error) {
 
-      console.error("ERROR:", error);
+      console.error(error);
 
       showError(
-        "حدث خطأ غير متوقع: " +
-        (error.message || "خطأ غير معروف")
+        "تعذر الاتصال بالخادم:\n" +
+        error.message
       );
 
     } finally {
@@ -387,13 +372,14 @@
   });
 
 
-  /* ==============================
-     ERROR FUNCTION
-  ============================== */
+  /* =================================
+     ERROR MESSAGE
+     ================================= */
 
   function showError(text) {
 
     message.style.color = "red";
+    message.style.whiteSpace = "pre-line";
     message.textContent = text;
 
   }
