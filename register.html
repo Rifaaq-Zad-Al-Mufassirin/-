@@ -207,4 +207,225 @@
   <script>
 
     // ==========================================
-   
+    // SUPABASE CONNECTION
+    // ==========================================
+
+    const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "";
+
+
+    const supabaseClient = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    // ==========================================
+    // REGISTER FORM
+    // ==========================================
+
+    const registerForm =
+      document.getElementById("registerForm");
+
+    const registerButton =
+      document.getElementById("registerButton");
+
+    const message =
+      document.getElementById("message");
+
+
+    registerForm.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+
+      // Get form values
+      const fullName =
+        document.getElementById("fullName").value.trim();
+
+      const nickname =
+        document.getElementById("nickname").value.trim();
+
+      const email =
+        document.getElementById("email").value.trim();
+
+      const phone =
+        document.getElementById("phone").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+
+      // Clear old message
+      message.textContent = "";
+      message.style.color = "";
+
+
+      // ==========================================
+      // VALIDATION
+      // ==========================================
+
+      if (password !== confirmPassword) {
+
+        message.style.color = "red";
+
+        message.textContent =
+          "كلمتا المرور غير متطابقتين.";
+
+        return;
+      }
+
+
+      if (password.length < 6) {
+
+        message.style.color = "red";
+
+        message.textContent =
+          "كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
+
+        return;
+      }
+
+
+      if (nickname.length < 3) {
+
+        message.style.color = "red";
+
+        message.textContent =
+          "اسم المستخدم يجب أن يحتوي على 3 أحرف على الأقل.";
+
+        return;
+      }
+
+
+      // Disable button
+      registerButton.disabled = true;
+
+      registerButton.textContent =
+        "جارٍ إنشاء الحساب...";
+
+
+      try {
+
+        // ==========================================
+        // CREATE SUPABASE AUTH ACCOUNT
+        // ==========================================
+
+        const {
+          data,
+          error
+        } = await supabaseClient.auth.signUp({
+
+          email: email,
+
+          password: password,
+
+          options: {
+
+            data: {
+
+              full_name: fullName,
+
+              nickname: nickname,
+
+              phone: phone || null
+
+            }
+
+          }
+
+        });
+
+
+        // Auth error
+        if (error) {
+
+          throw error;
+
+        }
+
+
+        // ==========================================
+        // SUCCESS
+        // ==========================================
+
+        message.style.color = "green";
+
+        if (data.session) {
+
+          message.textContent =
+            "تم إنشاء الحساب بنجاح.";
+
+        } else {
+
+          message.textContent =
+            "تم إنشاء الحساب بنجاح. يرجى التحقق من بريدك الإلكتروني لتفعيل الحساب.";
+
+        }
+
+
+        // Clear form
+        registerForm.reset();
+
+
+      } catch (error) {
+
+        console.error(error);
+
+
+        message.style.color = "red";
+
+
+        // User already registered
+        if (
+          error.message &&
+          (
+            error.message.toLowerCase().includes("already registered") ||
+            error.message.toLowerCase().includes("user already registered")
+          )
+        ) {
+
+          message.textContent =
+            "هذا البريد الإلكتروني مسجل بالفعل. استخدم بريداً إلكترونياً آخر.";
+
+        }
+
+        // Weak password
+        else if (
+          error.message &&
+          error.message.toLowerCase().includes("password")
+        ) {
+
+          message.textContent =
+            "كلمة المرور غير مقبولة. استخدم 6 أحرف أو أكثر.";
+
+        }
+
+        // Other error
+        else {
+
+          message.textContent =
+            "حدث خطأ أثناء إنشاء الحساب: " +
+            (error.message || "خطأ غير معروف");
+
+        }
+
+      } finally {
+
+        registerButton.disabled = false;
+
+        registerButton.textContent =
+          "إنشاء الحساب";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
