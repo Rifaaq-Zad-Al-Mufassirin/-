@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>القرآن الكريم | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #123c2f;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    header h1 {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 900px;
+      margin: 25px auto;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #123c2f;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .box {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+    }
+
+    .box h2 {
+      color: #123c2f;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: white;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .surahs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .surah {
+      background: #f1f5f3;
+      border: none;
+      padding: 14px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .surah:hover {
+      background: #dfeae5;
+    }
+
+    .status {
+      margin-top: 12px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📖 القرآن الكريم</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<main class="container">
+
+  <a class="back" href="dashboard.html">← العودة إلى لوحة الطالب</a>
+
+  <section class="box">
+    <h2>🎧 مشغل القرآن</h2>
+
+    <label for="qari">اختر القارئ</label>
+
+    <select id="qari">
+      <option value="ar.alafasy">مشاري العفاسي</option>
+      <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+      <option value="ar.husary">محمود خليل الحصري</option>
+      <option value="ar.minshawi">محمد صديق المنشاوي</option>
+    </select>
+
+    <label for="surah">اختر السورة</label>
+
+    <select id="surah">
+      <option value="1">الفاتحة</option>
+      <option value="2">البقرة</option>
+      <option value="3">آل عمران</option>
+      <option value="4">النساء</option>
+      <option value="5">المائدة</option>
+      <option value="6">الأنعام</option>
+      <option value="7">الأعراف</option>
+      <option value="8">الأنفال</option>
+      <option value="9">التوبة</option>
+      <option value="10">يونس</option>
+      <option value="11">هود</option>
+      <option value="12">يوسف</option>
+      <option value="13">الرعد</option>
+      <option value="14">إبراهيم</option>
+      <option value="15">الحجر</option>
+      <option value="16">النحل</option>
+      <option value="17">الإسراء</option>
+      <option value="18">الكهف</option>
+      <option value="19">مريم</option>
+      <option value="20">طه</option>
+      <option value="21">الأنبيا
