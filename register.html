@@ -1,1 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>إنشاء حساب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .register-box {
+      width: 100%;
+      max-width: 450px;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo h1 {
+      font-size: 25px;
+      color: #173f35;
+      margin-bottom: 8px;
+    }
+
+    .logo p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #173f35;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #173f35;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #173f35;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="register-box">
+
+    <div class="logo">
+      <h1>رِفَاقُ زَادِ المُفَسِّرِينَ</h1>
+      <p>إنشاء حساب جديد</p>
+    </div>
+
+    <form id="registerForm">
+
+      <label for="fullName">الاسم الكامل</label>
+      <input
+        type="text"
+        id="fullName"
+        placeholder="أدخل اسمك الكامل"
+        required
+      >
+
+      <label for="nickname">اسم المستخدم</label>
+      <input
+        type="text"
+        id="nickname"
+        placeholder="مثال: طالب العلم"
+        required
+      >
+
+      <label for="email">البريد الإلكتروني</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="example@email.com"
+        required
+      >
+
+      <label for="phone">رقم الهاتف</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="اختياري"
+      >
+
+      <label for="password">كلمة المرور</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="أدخل كلمة المرور"
+        minlength="6"
+        required
+      >
+
+      <label for="confirmPassword">تأكيد كلمة المرور</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        placeholder="أعد كتابة كلمة المرور"
+        minlength="6"
+        required
+      >
+
+      <button type="submit" id="registerButton">
+        إنشاء الحساب
+      </button>
+
+      <div id="message"></div>
+
+    </form>
+
+    <div class="login-link">
+      لديك حساب بالفعل؟
+      <a href="login.html">تسجيل الدخول</a>
+    </div>
+
+  </div>
+
+  <script>
+
+    // ==============================
+    // SUPABASE
+    // ==============================
+
+    const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+
+    const supabaseClient = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+
+    // ==============================
+    // REGISTER
+    // ==============================
+
+    const registerForm = document.getElementById("registerForm");
+    const registerButton = document.getElementById("registerButton");
+    const message = document.getElementById("message");
+
+    registerForm.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const nickname = document.getElementById("nickname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+
+      // Check password
+      if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "كلمتا المرور غير متطابقتين.";
+        return;
+      }
+
+
+      // Check password length
+      if (password.length < 6) {
+        message.style.color = "red";
+        message.textContent = "كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
+        return;
+      }
+
+
+      registerButton.disabled = true;
+      registerButton.textContent = "جارٍ إنشاء الحساب...";
+
+
+      try {
+
+        // Create Auth account
+        const { data: authData, error: authError } =
+          await supabaseClient.auth.signUp({
+            email: email,
+            password: password
+          });
+
+
+        if (authError) {
+          throw authError;
+        }
+
+
+        const user = authData.user;
+
+
+        if (!user) {
+          throw new Error("لم يتم إنشاء المستخدم.");
+        }
+
+
+        // Save profile
+        const { error: profileError } =
+          await supabaseClient
+            .from("profiles")
+            .insert({
+              id: user.id,
+              full_name: fullName,
+              nickname: nickname,
+              phone: phone || null,
+              role: "student"
+            });
+
+
+        if (profileError) {
+          throw profileError;
+        }
+
+
+        message.style.color = "green";
+        message.textContent =
+          "تم إنشاء الحساب بنجاح. يرجى التحقق من بريدك الإلكتروني.";
+
+
+        registerForm.reset();
+
+
+      } catch (error) {
+
+        console.error(error);
+
+        message.style.color = "red";
+
+        if (error.message.includes("duplicate")) {
+          message.textContent =
+            "اسم المستخدم مستخدم بالفعل. اختر اسماً آخر.";
+        } else {
+          message.textContent =
+            "حدث خطأ: " + error.message;
+        }
+
+      } finally {
+
+        registerButton.disabled = false;
+        registerButton.textContent = "إنشاء الحساب";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
