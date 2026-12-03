@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشكاوى والملاحظات - رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f7fa;
+    color:#222;
+}
+
+header{
+    background:#075e54;
+    color:white;
+    text-align:center;
+    padding:22px;
+}
+
+header h2{
+    margin:0 0 7px;
+}
+
+.container{
+    max-width:700px;
+    margin:20px auto;
+    padding:15px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+textarea{
+    width:100%;
+    min-height:150px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:13px;
+    font-size:16px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    margin-top:12px;
+    padding:13px;
+    border:0;
+    border-radius:10px;
+    background:#075e54;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:disabled{
+    opacity:.6;
+}
+
+#status{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>📝 الشكاوى والملاحظات</h2>
+    <div>رِفَاقُ زَادِ المُفَسِّرِينَ</div>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>💬 Qoraalkaaga</h3>
+
+<p>
+Waxaad halkan ku soo diri kartaa cabasho,
+talo ama fikrad ku saabsan barnaamijka.
+</p>
+
+<textarea
+id="message"
+placeholder="Qor cabashadaada ama fikradaada..."></textarea>
+
+<button id="sendBtn" onclick="sendFeedback()">
+📤 Dir
+</button>
+
+<div id="status"></div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://tzzzspzxalyuraccxtsi.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+
+const supabaseClient =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+async function sendFeedback(){
+
+    const message =
+    document.getElementById("message")
+    .value
+    .trim();
+
+    const status =
+    document.getElementById("status");
+
+    const button =
+    document.getElementById("sendBtn");
+
+
+    if(!message){
+
+        status.innerHTML =
+        "⚠️ Fadlan fariin qor.";
+
+        return;
+    }
+
+
+    button.disabled = true;
+
+    status.innerHTML =
+    "⏳ Waa la dirayaa...";
+
+
+    const {
+        data: { user }
+    } = await supabaseClient
+    .auth
+    .getUser();
+
+
+    const { error } =
+    await supabaseClient
+    .from("feedback")
+    .insert({
+
+        student_id:
+        user ? user.id : null,
+
+        message: message,
+
+        status: "new"
+
+    });
+
+
+    if(error){
+
+        console.error(error);
+
+        status.innerHTML =
+        "❌ Lama dirin: " +
+        error.message;
+
+        button.disabled = false;
+
+        return;
+    }
+
+
+    document.getElementById("message")
+    .value = "";
+
+
+    status.innerHTML =
+    "✅ Fariintaada waa la diray. Mahadsanid.";
+
+    button.disabled = false;
+
+}
+
+</script>
+
+</body>
+</html>
