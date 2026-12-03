@@ -294,6 +294,19 @@
       رِفَاقُ زَادِ المُفَسِّرِينَ
     </p>
   </footer>
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+  const SUPABASE_URL = "https://tzzzspzxalyuraccxtsi.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+
+  const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log("Rifaaq Supabase connected");
+</script>
 </body>
 </html>
