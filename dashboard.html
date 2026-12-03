@@ -1,175 +1,255 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>لوحة الطالب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+<title>لوحة التحكم</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    body {
-      background: #f5f7fb;
-      color: #222;
-    }
+<style>
+*{
+  box-sizing:border-box;
+}
 
-    header {
-      background: #123c2f;
-      color: white;
-      padding: 20px;
-      text-align: center;
-    }
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7f6;
+  color:#222;
+}
 
-    header h1 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
+header{
+  background:#075e54;
+  color:white;
+  padding:25px 18px;
+  text-align:center;
+}
 
-    header p {
-      font-size: 14px;
-      opacity: 0.9;
-    }
+header h1{
+  margin:0;
+}
 
-    .container {
-      width: 92%;
-      max-width: 1100px;
-      margin: 25px auto;
-    }
+header p{
+  margin:8px 0 0;
+}
 
-    .welcome {
-      background: white;
-      padding: 20px;
-      border-radius: 15px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-    }
+.container{
+  max-width:1000px;
+  margin:25px auto;
+  padding:15px;
+}
 
-    .welcome h2 {
-      margin-bottom: 8px;
-      color: #123c2f;
-    }
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
+.card{
+  background:white;
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 4px 15px rgba(0,0,0,.08);
+  text-align:center;
+}
 
-    .card {
-      background: white;
-      padding: 25px 18px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-      cursor: pointer;
-      transition: 0.2s;
-    }
+.icon{
+  font-size:35px;
+}
 
-    .card:hover {
-      transform: translateY(-4px);
-    }
+.title{
+  margin-top:10px;
+  color:#555;
+}
 
-    .icon {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
+.number{
+  font-size:32px;
+  font-weight:bold;
+  color:#075e54;
+  margin-top:8px;
+}
 
-    .card h3 {
-      color: #123c2f;
-      margin-bottom: 7px;
-    }
+.links{
+  margin-top:25px;
+  display:grid;
+  gap:12px;
+}
 
-    .card p {
-      color: #666;
-      font-size: 14px;
-    }
+a{
+  display:block;
+  text-decoration:none;
+  background:#075e54;
+  color:white;
+  padding:15px;
+  border-radius:10px;
+  text-align:center;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px 10px;
-      color: #777;
-      font-size: 13px;
-    }
-  </style>
+@media(max-width:600px){
+  .grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .number{
+    font-size:25px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>رِفَاقُ زَادِ المُفَسِّرِينَ</h1>
-    <p>لوحة الطالب التعليمية</p>
-  </header>
+<header>
+  <h1>رِفَاقُ زَادِ المُفَسِّرِينَ</h1>
+  <p>لوحة التحكم</p>
+</header>
 
-  <main class="container">
+<div class="container">
 
-    <section class="welcome">
-      <h2>مرحباً بك 👋</h2>
-      <p>اختر القسم الذي تريد الدخول إليه.</p>
-    </section>
+  <div class="grid">
 
-    <section class="cards">
+    <div class="card">
+      <div class="icon">👥</div>
+      <div class="title">الطلاب</div>
+      <div class="number" id="students">...</div>
+    </div>
 
-      <div class="card">
-        <div class="icon">📖</div>
-        <h3>القرآن الكريم</h3>
-        <p>استماع إلى سور القرآن الكريم</p>
-      </div>
+    <div class="card">
+      <div class="icon">✅</div>
+      <div class="title">حضور اليوم</div>
+      <div class="number" id="attendance">...</div>
+    </div>
 
-      <div class="card">
-        <div class="icon">📚</div>
-        <h3>التفسير</h3>
-        <p>دروس ومواد التفسير</p>
-      </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <div class="title">الاختبارات</div>
+      <div class="number" id="quizzes">...</div>
+    </div>
 
-      <div class="card">
-        <div class="icon">📝</div>
-        <h3>الاختبارات</h3>
-        <p>اختبارات وأسئلة للطلاب</p>
-      </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <div class="title">نتائج الاختبارات</div>
+      <div class="number" id="results">...</div>
+    </div>
 
-      <div class="card">
-        <div class="icon">🎧</div>
-        <h3>الدروس</h3>
-        <p>الدروس والمواد التعليمية</p>
-      </div>
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <div class="title">المشاركات الصوتية</div>
+      <div class="number" id="voice">...</div>
+    </div>
 
-      <div class="card">
-        <div class="icon">🎙️</div>
-        <h3>المناقشة الصوتية</h3>
-        <p>تسجيل ومشاركة المناقشات الصوتية</p>
-      </div>
+    <div class="card">
+      <div class="icon">📢</div>
+      <div class="title">الإعلانات</div>
+      <div class="number" id="announcements">...</div>
+    </div>
 
-      <div class="card">
-        <div class="icon">📊</div>
-        <h3>تقدمي</h3>
-        <p>متابعة مستوى التعلم والإنجاز</p>
-      </div>
+  </div>
 
-      <div class="card">
-        <div class="icon">📅</div>
-        <h3>الحضور</h3>
-        <p>متابعة الحضور والغياب</p>
-      </div>
+  <div class="links">
 
-      <div class="card">
-        <div class="icon">⚙️</div>
-        <h3>الملف الشخصي</h3>
-        <p>إدارة بيانات الحساب والإعدادات</p>
-      </div>
+    <a href="quran.html">📖 القرآن الكريم</a>
 
-    </section>
+    <a href="tafsir.html">📚 التفسير</a>
 
-  </main>
+    <a href="quiz.html">📝 الاختبارات</a>
 
-  <footer>
-    © 2026 رِفَاقُ زَادِ المُفَسِّرِينَ
-  </footer>
+    <a href="attendance.html">✅ الحضور</a>
+
+    <a href="voice.html">🎙️ المشاركات الصوتية</a>
+
+    <a href="announcements.html">📢 الإعلانات</a>
+
+    <a href="feedback.html">💬 الشكاوى والملاحظات</a>
+
+    <a href="profile.html">👤 الملف الشخصي</a>
+
+    <a href="settings.html">⚙️ الإعدادات</a>
+
+  </div>
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+"https://tzzzspzxalyuraccxtsi.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+
+const supabaseClient =
+supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+async function countTable(table, element){
+
+  const { count, error } =
+    await supabaseClient
+      .from(table)
+      .select("*", {
+        count:"exact",
+        head:true
+      });
+
+  if(error){
+    console.error(table,error);
+    document.getElementById(element).textContent="0";
+    return;
+  }
+
+  document.getElementById(element)
+    .textContent = count ?? 0;
+}
+
+
+async function todayAttendance(){
+
+  const today =
+    new Date()
+      .toISOString()
+      .split("T")[0];
+
+  const { count, error } =
+    await supabaseClient
+      .from("attendance")
+      .select("*",{
+        count:"exact",
+        head:true
+      })
+      .eq("attendance_date",today)
+      .eq("status","present");
+
+  if(error){
+    console.error(error);
+    document.getElementById("attendance")
+      .textContent="0";
+    return;
+  }
+
+  document.getElementById("attendance")
+    .textContent = count ?? 0;
+}
+
+
+countTable("profiles","students");
+
+todayAttendance();
+
+countTable("quizzes","quizzes");
+
+countTable("quiz_results","results");
+
+countTable("voice_posts","voice");
+
+countTable("announcements","announcements");
+
+</script>
 
 </body>
 </html>
