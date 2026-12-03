@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>المناقشات الصوتية | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #12372a;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .box,
+    .post {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    textarea,
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .record-btn,
+    .post-btn {
+      border: 0;
+      background: #12372a;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin-top: 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .recording {
+      background: #dc3545;
+    }
+
+    .user {
+      font-weight: bold;
+      color: #12372a;
+      margin-bottom: 8px;
+    }
+
+    .date {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action {
+      border: 0;
+      background: #f0f2f4;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .reply-box {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .reply {
+      background: #f5f7fb;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      color: #12372a;
+      text-decoration: none;
+      margin: 20px;
+    }
+
+    #recordStatus {
+      margin-top: 10px;
+      color: #dc3545;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎙️ المناقشات الصوتية</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<div class="container">
+
+  <!-- نشر مشاركة -->
+  <div class="box">
+
+    <h2>مشاركة جديدة</h2>
+
+    <label>اختر اسمك المستعار:</label>
+
+    <select id="nickname">
+      <option value="Drs Smile">Drs Smile</option>
+      <option value="Dr Apdalla">Dr Apdalla</option>
+      <option value="Jannah">Jannah</option>
+      <option value="Safia">Safia</option>
+      <option value="Abdi Hajji">Abdi Hajji</option>
+      <option value="Yaxya">Yaxya</option>
+      <option value="Ibtihaal">Ibtihaal</option>
+      <option value="Eliza">Eliza</option>
+      <option value="Sheyma">Sheyma</option>
+      <option value="Muntasir">Muntasir</option>
+    </select>
+
+    <textarea
+      id="postText"
+      placeholder="اكتب سؤالك أو فكرتك هنا..."
+    ></textarea>
+
+    <button
+      class="record-btn"
+      id="recordButton"
+      onclick="toggleRecording()">
+      🎤 بدء تسجيل الصوت
+    </button>
+
+    <div id="recordStatus"></div>
+
+    <audio id="previewAudio" controls style="display:none;"></audio>
+
+    <button
+      class="post-btn"
+      onclick="publishPost()">
+      نشر المشاركة
+    </button>
+
+  </div>
+
+
+  <!-- المشاركات -->
+
+  <div id="posts">
+
+    <div class="post">
+
+      <div class="user">👤 Jannah</div>
+
+      <div class="date">
+        منذ قليل
+      </div>
+
+      <p>
+        السلام عليكم، هل يمكن توضيح هذا الجزء من الدرس؟
+      </p>
+
+      <div class="actions">
+
+        <button class="action"
+          onclick="likePost(this)">
+          ❤️ <span>0</span>
+        </button>
+
+        <button class="action"
+          onclick="showReply(this)">
+          💬 رد
+        </button>
+
+        <button class="action"
+          onclick="reportPost()">
+          🚩 إبلاغ
+        </button>
+
+      </div>
+
+      <div class="reply-box">
+
+        <textarea
+          placeholder="اكتب ردك..."
+        ></textarea>
+
+        <button
+          class="post-btn"
+          onclick="addReply(this)">
+          إرسال الرد
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="post">
+
+      <div class="user">👤 Abdi Hajji</div>
+
+      <div class="date">
+        اليوم
+      </div>
+
+      <p>
+        هل يوجد أحد لديه شرح إضافي لهذا الدرس؟
+      </p>
+
+      <div class="actions">
+
+        <button class="action"
+          onclick="likePost(this)">
+          ❤️ <span>0</span>
+        </button>
+
+        <button class="action"
+          onclick="showReply(this)">
+          💬 رد
+        </button>
+
+        <button class="action"
+          onclick="reportPost()">
+          🚩 إبلاغ
+        </button>
+
+      </div>
+
+      <div class="reply-box">
+
+        <textarea
+          placeholder="اكتب ردك..."
+        ></textarea>
+
+        <button
+          class="post-btn"
+          onclick="addReply(this)">
+          إرسال الرد
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<a href="dashboard.html" class="back">
+  ← العودة إلى لوحة الطالب
+</a>
+
+
+<script>
+
+let mediaRecorder;
+let audioChunks = [];
+let audioBlob = null;
+
+async function toggleRecording() {
+
+  const button =
+    document.getElementById("recordButton");
+
+  const status =
+    document.getElementById("recordStatus");
+
+  if (!mediaRecorder ||
+      mediaRecorder.state === "inactive") {
+
+    try {
+
+      const stream =
+        await navigator.mediaDevices.getUserMedia({
+          audio: true
+        });
+
+      mediaRecorder =
+        new MediaRecorder(stream);
+
+      audioChunks = [];
+
+      mediaRecorder.ondataavailable = event => {
+        audioChunks.push(event.data);
+      };
+
+      mediaRecorder.onstop = () => {
+
+        audioBlob =
+          new Blob(audioChunks, {
+            type: "audio/webm"
+          });
+
+        const audioURL =
+          URL.createObjectURL(audioBlob);
+
+        const preview =
+          document.getElementById("previewAudio");
+
+        preview.src = audioURL;
+        preview.style.display = "block";
+
+        status.textContent =
+          "تم تسجيل الصوت ✅";
+
+      };
+
+      mediaRecorder.start();
+
+      button.textContent =
+        "⏹️ إيقاف التسجيل";
+
+      button.classList.add("recording");
+
+      status.textContent =
+        "جاري التسجيل... 🎙️";
+
+    } catch (error) {
+
+      alert(
+        "لا يمكن استخدام الميكروفون. اسمح للموقع باستخدام الميكروفون."
+      );
+
+    }
+
+  } else {
+
+    mediaRecorder.stop();
+
+    button.textContent =
+      "🎤 بدء تسجيل الصوت";
+
+    button.classList.remove("recording");
+
+  }
+
+}
+
+
+function publishPost() {
+
+  const nickname =
+    document.getElementById("nickname").value;
+
+  const text =
+    document.getElementById("postText").value.trim();
+
+  if (!text && !audioBlob) {
+
+    alert("اكتب نصاً أو سجل صوتاً أولاً.");
+
+    return;
+  }
+
+  const post =
+    document.createElement("div");
+
+  post.className = "post";
+
+  let audioHTML = "";
+
+  if (audioBlob) {
+
+    const audioURL =
+      URL.createObjectURL(audioBlob);
+
+    audioHTML = `
+      <audio controls src="${audioURL}"></audio>
+    `;
+  }
+
+  post.innerHTML = `
+
+    <div class="user">
+      👤 ${nickname}
+    </div>
+
+    <div class="date">
+      الآن
+    </div>
+
+    ${
+      text
+      ? `<p>${text}</p>`
+      : ""
+    }
+
+    ${audioHTML}
+
+    <div class="actions">
+
+      <button class="action"
+        onclick="likePost(this)">
+        ❤️ <span>0</span>
+      </button>
+
+      <button class="action"
+        onclick="showReply(this)">
+        💬 رد
+      </button>
+
+      <button class="action"
+        onclick="reportPost()">
+        🚩 إبلاغ
+      </button>
+
+    </div>
+
+    <div class="reply-box">
+
+      <textarea
+        placeholder="اكتب ردك..."
+      ></textarea>
+
+      <button
+        class="post-btn"
+        onclick="addReply(this)">
+        إرسال الرد
+      </button>
+
+    </div>
+  `;
+
+  document
+    .getElementById("posts")
+    .prepend(post);
+
+  document.getElementById("postText").value = "";
+
+  audioBlob = null;
+
+  document.getElementById("previewAudio").style.display = "none";
+}
+
+
+function likePost(button) {
+
+  const number =
+    button.querySelector("span");
+
+  number.textContent =
+    Number(number.textContent) + 1;
+}
+
+
+function showReply(button) {
+
+  const post =
+    button.closest(".post");
+
+  const replyBox =
+    post.querySelector(".reply-box");
+
+  replyBox.style.display = "block";
+}
+
+
+function addReply(button) {
+
+  const box =
+    button.closest(".reply-box");
+
+  const textarea =
+    box.querySelector("textarea");
+
+  const text =
+    textarea.value.trim();
+
+  if (!text) {
+    alert("اكتب الرد أولاً.");
+    return;
+  }
+
+  const reply =
+    document.createElement("div");
+
+  reply.className = "reply";
+
+  reply.innerHTML =
+    "👤 أنت: " + text;
+
+  box.appendChild(reply);
+
+  textarea.value = "";
+}
+
+
+function reportPost() {
+
+  alert(
+    "تم إرسال البلاغ إلى الإدارة للمراجعة 🚩"
+  );
+
+}
+
+</script>
+
+</body>
+</html>
