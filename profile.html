@@ -1,288 +1,270 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الملف الشخصي - رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
-  <title>الملف الشخصي | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+<style>
+*{box-sizing:border-box}
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f5f7fa;
+color:#222;
+}
 
-    body {
-      margin: 0;
-      background: #f5f7fb;
-      color: #222;
-    }
+header{
+background:#075e54;
+color:white;
+text-align:center;
+padding:22px;
+}
 
-    header {
-      background: #12372a;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
+.container{
+max-width:650px;
+margin:20px auto;
+padding:15px;
+}
 
-    header h1 {
-      margin: 0 0 8px;
-    }
+.card{
+background:white;
+border-radius:18px;
+padding:22px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
 
-    .container {
-      max-width: 700px;
-      margin: auto;
-      padding: 20px;
-    }
+.avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+background:#075e54;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+margin:0 auto 15px;
+}
 
-    .profile-card {
-      background: white;
-      padding: 25px;
-      border-radius: 18px;
-      box-shadow: 0 3px 12px rgba(0,0,0,.06);
-    }
+.info{
+padding:14px 0;
+border-bottom:1px solid #eee;
+}
 
-    .avatar {
-      width: 85px;
-      height: 85px;
-      border-radius: 50%;
-      background: #12372a;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
-      margin: 0 auto 15px;
-    }
+.label{
+color:#777;
+font-size:13px;
+margin-bottom:5px;
+}
 
-    .name {
-      text-align: center;
-      color: #12372a;
-      margin-bottom: 25px;
-    }
+.value{
+font-size:17px;
+font-weight:bold;
+}
 
-    .info {
-      background: #f5f7fb;
-      padding: 15px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
+button{
+width:100%;
+padding:13px;
+border:0;
+border-radius:10px;
+margin-top:18px;
+background:#d32f2f;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
 
-    .info strong {
-      display: block;
-      color: #12372a;
-      margin-bottom: 6px;
-    }
-
-    .info span {
-      color: #555;
-    }
-
-    .section {
-      margin-top: 25px;
-    }
-
-    .section h2 {
-      color: #12372a;
-      font-size: 19px;
-    }
-
-    select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 15px;
-      background: white;
-    }
-
-    .privacy {
-      background: #eef7f2;
-      padding: 15px;
-      border-radius: 12px;
-      line-height: 1.7;
-      color: #345;
-    }
-
-    .logout {
-      width: 100%;
-      border: 0;
-      background: #dc3545;
-      color: white;
-      padding: 14px;
-      border-radius: 11px;
-      font-size: 16px;
-      margin-top: 20px;
-      cursor: pointer;
-    }
-
-    .back {
-      display: block;
-      text-align: center;
-      margin: 25px;
-      color: #12372a;
-      text-decoration: none;
-    }
-
-    #message {
-      display: none;
-      text-align: center;
-      color: #176b35;
-      margin-top: 12px;
-    }
-  </style>
+#status{
+text-align:center;
+margin-top:15px;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>👤 الملف الشخصي</h1>
-  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+<h2>👤 الملف الشخصي</h2>
+<div>رِفَاقُ زَادِ المُفَسِّرِينَ</div>
 </header>
 
 <div class="container">
 
-  <div class="profile-card">
+<div class="card">
 
-    <div class="avatar">
-      👤
-    </div>
+<div class="avatar">👤</div>
 
-    <h2 class="name">
-      ملف الطالب
-    </h2>
+<div class="info">
+<div class="label">الاسم الكامل</div>
+<div class="value" id="fullName">جاري التحميل...</div>
+</div>
 
-    <div class="info">
-      <strong>الاسم</strong>
-      <span id="fullName">لم يتم تسجيل الاسم بعد</span>
-    </div>
+<div class="info">
+<div class="label">الاسم المستعار</div>
+<div class="value" id="nickname">جاري التحميل...</div>
+</div>
 
-    <div class="info">
-      <strong>الاسم المستعار</strong>
-      <span id="nickname">لم يتم تحديد الاسم المستعار</span>
-    </div>
+<div class="info">
+<div class="label">البريد الإلكتروني</div>
+<div class="value" id="email">جاري التحميل...</div>
+</div>
 
-    <div class="info">
-      <strong>البريد الإلكتروني</strong>
-      <span id="email">لم يتم تسجيل البريد</span>
-    </div>
+<div class="info">
+<div class="label">رقم الهاتف</div>
+<div class="value" id="phone">جاري التحميل...</div>
+</div>
 
-    <div class="info">
-      <strong>رقم الهاتف</strong>
-      <span id="phone">غير متوفر</span>
-    </div>
+<div class="info">
+<div class="label">الدور</div>
+<div class="value" id="role">جاري التحميل...</div>
+</div>
 
+<div id="status"></div>
 
-    <div class="section">
-
-      <h2>🌐 لغة المنصة</h2>
-
-      <select id="language" onchange="changeLanguage()">
-
-        <option value="ar">العربية</option>
-        <option value="so">Soomaali</option>
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="tr">Türkçe</option>
-        <option value="ur">اردو</option>
-        <option value="id">Bahasa Indonesia</option>
-        <option value="bn">বাংলা</option>
-        <option value="ml">മലയാളം</option>
-        <option value="sw">Kiswahili</option>
-
-      </select>
-
-      <div id="message">
-        تم حفظ اللغة ✅
-      </div>
-
-    </div>
-
-
-    <div class="section">
-
-      <h2>🔒 الخصوصية</h2>
-
-      <div class="privacy">
-
-        الاسم الكامل والبريد الإلكتروني ورقم الهاتف
-        معلومات خاصة ولا تظهر للطلاب الآخرين.
-
-        <br><br>
-
-        في المناقشات الصوتية يظهر الاسم المستعار فقط.
-
-      </div>
-
-    </div>
-
-
-    <button class="logout" onclick="logout()">
-      🚪 تسجيل الخروج
-    </button>
-
-  </div>
+<button onclick="logout()">
+🚪 تسجيل الخروج
+</button>
 
 </div>
 
-<a href="dashboard.html" class="back">
-  ← العودة إلى لوحة الطالب
-</a>
+</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-function changeLanguage() {
+const SUPABASE_URL =
+"https://tzzzspzxalyuraccxtsi.supabase.co";
 
-  const language =
-    document.getElementById("language").value;
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
 
-  localStorage.setItem(
-    "rifaaq_language",
-    language
-  );
+const supabaseClient =
+supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
 
-  document.getElementById("message").style.display =
-    "block";
 
-  setTimeout(() => {
+/* =========================
+   LOAD PROFILE
+========================= */
 
-    document.getElementById("message").style.display =
-      "none";
+async function loadProfile(){
 
-  }, 2000);
+const {
+data:{user},
+error:authError
+} = await supabaseClient
+.auth
+.getUser();
+
+
+if(authError || !user){
+
+document.getElementById("fullName")
+.innerText="Aan la gelin";
+
+document.getElementById("nickname")
+.innerText="Aan la gelin";
+
+document.getElementById("email")
+.innerText="Aan la gelin";
+
+document.getElementById("phone")
+.innerText="-";
+
+document.getElementById("role")
+.innerText="-";
+
+return;
 }
 
 
-function loadLanguage() {
+document.getElementById("email")
+.innerText =
+user.email || "-";
 
-  const savedLanguage =
-    localStorage.getItem("rifaaq_language");
 
-  if (savedLanguage) {
+const {data,error} =
+await supabaseClient
+.from("profiles")
+.select("full_name,nickname,phone,role")
+.eq("id",user.id)
+.single();
 
-    document.getElementById("language").value =
-      savedLanguage;
 
-  }
+if(error){
+
+console.error(error);
+
+document.getElementById("fullName")
+.innerText="-";
+
+document.getElementById("nickname")
+.innerText="-";
+
+document.getElementById("phone")
+.innerText="-";
+
+document.getElementById("role")
+.innerText="-";
+
+return;
 }
 
 
-function logout() {
+document.getElementById("fullName")
+.innerText =
+data.full_name || "-";
 
-  const confirmLogout =
-    confirm("هل تريد تسجيل الخروج؟");
+document.getElementById("nickname")
+.innerText =
+data.nickname || "-";
 
-  if (confirmLogout) {
+document.getElementById("phone")
+.innerText =
+data.phone || "-";
 
-    alert("تم تسجيل الخروج.");
+document.getElementById("role")
+.innerText =
+data.role || "student";
 
-    window.location.href =
-      "index.html";
-  }
 }
 
 
-loadLanguage();
+/* =========================
+   LOGOUT
+========================= */
 
-</
+async function logout(){
+
+const {error} =
+await supabaseClient.auth.signOut();
+
+if(error){
+
+document.getElementById("status")
+.innerText =
+"❌ Logout failed";
+
+return;
+}
+
+window.location.href="index.html";
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
