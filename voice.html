@@ -1,539 +1,543 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المناقشة الصوتية - رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
-  <title>المناقشات الصوتية | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+<style>
+*{box-sizing:border-box}
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f7fa;
+    color:#222;
+}
 
-    body {
-      margin: 0;
-      background: #f5f7fb;
-      color: #222;
-    }
+header{
+    background:#075e54;
+    color:white;
+    padding:18px;
+    text-align:center;
+}
 
-    header {
-      background: #12372a;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
+header h2{
+    margin:0;
+}
 
-    .container {
-      max-width: 850px;
-      margin: auto;
-      padding: 20px;
-    }
+.container{
+    max-width:700px;
+    margin:20px auto;
+    padding:15px;
+}
 
-    .box,
-    .post {
-      background: white;
-      padding: 20px;
-      border-radius: 15px;
-      margin-bottom: 18px;
-      box-shadow: 0 3px 10px rgba(0,0,0,.05);
-    }
+.card{
+    background:white;
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
 
-    textarea,
-    select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      margin-top: 10px;
-      font-size: 15px;
-    }
+textarea{
+    width:100%;
+    min-height:90px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:12px;
+    font-size:16px;
+    resize:none;
+}
 
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
+button{
+    border:0;
+    border-radius:10px;
+    padding:11px 18px;
+    margin:5px;
+    cursor:pointer;
+    font-size:15px;
+}
 
-    .record-btn,
-    .post-btn {
-      border: 0;
-      background: #12372a;
-      color: white;
-      padding: 12px 18px;
-      border-radius: 10px;
-      margin-top: 12px;
-      cursor: pointer;
-      font-size: 15px;
-    }
+.record{
+    background:#d32f2f;
+    color:white;
+}
 
-    .recording {
-      background: #dc3545;
-    }
+.stop{
+    background:#555;
+    color:white;
+}
 
-    .user {
-      font-weight: bold;
-      color: #12372a;
-      margin-bottom: 8px;
-    }
+.post{
+    background:#075e54;
+    color:white;
+}
 
-    .date {
-      color: #888;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
+button:disabled{
+    opacity:.5;
+}
 
-    audio {
-      width: 100%;
-      margin-top: 10px;
-    }
+.status{
+    text-align:center;
+    margin:10px 0;
+    font-weight:bold;
+}
 
-    .actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
+.post-item{
+    border-top:1px solid #eee;
+    padding:15px 0;
+}
 
-    .action {
-      border: 0;
-      background: #f0f2f4;
-      padding: 8px 12px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
+.nickname{
+    font-weight:bold;
+    color:#075e54;
+    margin-bottom:8px;
+}
 
-    .reply-box {
-      display: none;
-      margin-top: 12px;
-    }
+audio{
+    width:100%;
+    margin-top:8px;
+}
 
-    .reply {
-      background: #f5f7fb;
-      padding: 10px;
-      border-radius: 10px;
-      margin-top: 8px;
-    }
-
-    .back {
-      display: block;
-      text-align: center;
-      color: #12372a;
-      text-decoration: none;
-      margin: 20px;
-    }
-
-    #recordStatus {
-      margin-top: 10px;
-      color: #dc3545;
-      font-weight: bold;
-    }
-  </style>
+.time{
+    color:#888;
+    font-size:12px;
+    margin-top:6px;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>🎙️ المناقشات الصوتية</h1>
-  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+    <h2>🎙️ المناقشة الصوتية</h2>
+    <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
 </header>
 
 <div class="container">
 
-  <!-- نشر مشاركة -->
-  <div class="box">
+    <div class="card">
+        <h3>🎤 تسجيل مشاركة صوتية</h3>
 
-    <h2>مشاركة جديدة</h2>
+        <textarea id="textContent"
+        placeholder="اكتب ملاحظتك أو سؤالك هنا..."></textarea>
 
-    <label>اختر اسمك المستعار:</label>
+        <div style="text-align:center;margin-top:12px;">
+            <button class="record" id="recordBtn">
+                🎙️ بدء التسجيل
+            </button>
 
-    <select id="nickname">
-      <option value="Drs Smile">Drs Smile</option>
-      <option value="Dr Apdalla">Dr Apdalla</option>
-      <option value="Jannah">Jannah</option>
-      <option value="Safia">Safia</option>
-      <option value="Abdi Hajji">Abdi Hajji</option>
-      <option value="Yaxya">Yaxya</option>
-      <option value="Ibtihaal">Ibtihaal</option>
-      <option value="Eliza">Eliza</option>
-      <option value="Sheyma">Sheyma</option>
-      <option value="Muntasir">Muntasir</option>
-    </select>
+            <button class="stop" id="stopBtn" disabled>
+                ⏹️ إيقاف
+            </button>
 
-    <textarea
-      id="postText"
-      placeholder="اكتب سؤالك أو فكرتك هنا..."
-    ></textarea>
+            <button class="post" id="postBtn">
+                📤 نشر
+            </button>
+        </div>
 
-    <button
-      class="record-btn"
-      id="recordButton"
-      onclick="toggleRecording()">
-      🎤 بدء تسجيل الصوت
-    </button>
+        <div class="status" id="status"></div>
 
-    <div id="recordStatus"></div>
-
-    <audio id="previewAudio" controls style="display:none;"></audio>
-
-    <button
-      class="post-btn"
-      onclick="publishPost()">
-      نشر المشاركة
-    </button>
-
-  </div>
-
-
-  <!-- المشاركات -->
-
-  <div id="posts">
-
-    <div class="post">
-
-      <div class="user">👤 Jannah</div>
-
-      <div class="date">
-        منذ قليل
-      </div>
-
-      <p>
-        السلام عليكم، هل يمكن توضيح هذا الجزء من الدرس؟
-      </p>
-
-      <div class="actions">
-
-        <button class="action"
-          onclick="likePost(this)">
-          ❤️ <span>0</span>
-        </button>
-
-        <button class="action"
-          onclick="showReply(this)">
-          💬 رد
-        </button>
-
-        <button class="action"
-          onclick="reportPost()">
-          🚩 إبلاغ
-        </button>
-
-      </div>
-
-      <div class="reply-box">
-
-        <textarea
-          placeholder="اكتب ردك..."
-        ></textarea>
-
-        <button
-          class="post-btn"
-          onclick="addReply(this)">
-          إرسال الرد
-        </button>
-
-      </div>
-
+        <audio id="preview" controls style="display:none;"></audio>
     </div>
 
-
-    <div class="post">
-
-      <div class="user">👤 Abdi Hajji</div>
-
-      <div class="date">
-        اليوم
-      </div>
-
-      <p>
-        هل يوجد أحد لديه شرح إضافي لهذا الدرس؟
-      </p>
-
-      <div class="actions">
-
-        <button class="action"
-          onclick="likePost(this)">
-          ❤️ <span>0</span>
-        </button>
-
-        <button class="action"
-          onclick="showReply(this)">
-          💬 رد
-        </button>
-
-        <button class="action"
-          onclick="reportPost()">
-          🚩 إبلاغ
-        </button>
-
-      </div>
-
-      <div class="reply-box">
-
-        <textarea
-          placeholder="اكتب ردك..."
-        ></textarea>
-
-        <button
-          class="post-btn"
-          onclick="addReply(this)">
-          إرسال الرد
-        </button>
-
-      </div>
-
+    <div class="card">
+        <h3>💬 المشاركات</h3>
+        <div id="posts">
+            <p style="text-align:center;color:#777;">
+                جاري تحميل المشاركات...
+            </p>
+        </div>
     </div>
-
-  </div>
 
 </div>
 
-<a href="dashboard.html" class="back">
-  ← العودة إلى لوحة الطالب
-</a>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-let mediaRecorder;
+const SUPABASE_URL =
+"https://tzzzspzxalyuraccxtsi.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
+
+const supabaseClient =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+let mediaRecorder = null;
 let audioChunks = [];
 let audioBlob = null;
 
-async function toggleRecording() {
+const recordBtn = document.getElementById("recordBtn");
+const stopBtn = document.getElementById("stopBtn");
+const postBtn = document.getElementById("postBtn");
+const preview = document.getElementById("preview");
+const statusBox = document.getElementById("status");
+const textContent = document.getElementById("textContent");
+const postsBox = document.getElementById("posts");
 
-  const button =
-    document.getElementById("recordButton");
 
-  const status =
-    document.getElementById("recordStatus");
+/* =========================
+   START RECORDING
+========================= */
 
-  if (!mediaRecorder ||
-      mediaRecorder.state === "inactive") {
+recordBtn.addEventListener("click", async () => {
 
-    try {
+    try{
 
-      const stream =
+        const stream =
         await navigator.mediaDevices.getUserMedia({
-          audio: true
+            audio:true
         });
 
-      mediaRecorder =
+        audioChunks = [];
+
+        mediaRecorder =
         new MediaRecorder(stream);
 
-      audioChunks = [];
+        mediaRecorder.ondataavailable = event => {
 
-      mediaRecorder.ondataavailable = event => {
-        audioChunks.push(event.data);
-      };
+            if(event.data.size > 0){
+                audioChunks.push(event.data);
+            }
 
-      mediaRecorder.onstop = () => {
+        };
 
-        audioBlob =
-          new Blob(audioChunks, {
-            type: "audio/webm"
-          });
+        mediaRecorder.onstop = () => {
 
-        const audioURL =
-          URL.createObjectURL(audioBlob);
+            audioBlob =
+            new Blob(audioChunks,{
+                type:"audio/webm"
+            });
 
-        const preview =
-          document.getElementById("previewAudio");
+            const audioURL =
+            URL.createObjectURL(audioBlob);
 
-        preview.src = audioURL;
-        preview.style.display = "block";
+            preview.src = audioURL;
+            preview.style.display = "block";
 
-        status.textContent =
-          "تم تسجيل الصوت ✅";
+            statusBox.textContent =
+            "✅ Codka waa diyaar";
 
-      };
+        };
 
-      mediaRecorder.start();
+        mediaRecorder.start();
 
-      button.textContent =
-        "⏹️ إيقاف التسجيل";
+        recordBtn.disabled = true;
+        stopBtn.disabled = false;
 
-      button.classList.add("recording");
+        statusBox.textContent =
+        "🔴 Waa la duubayaa...";
 
-      status.textContent =
-        "جاري التسجيل... 🎙️";
+    }catch(error){
 
-    } catch (error) {
+        console.error(error);
 
-      alert(
-        "لا يمكن استخدام الميكروفون. اسمح للموقع باستخدام الميكروفون."
-      );
+        statusBox.textContent =
+        "❌ Ma heli karo microphone-ka";
 
     }
 
-  } else {
-
-    mediaRecorder.stop();
-
-    button.textContent =
-      "🎤 بدء تسجيل الصوت";
-
-    button.classList.remove("recording");
-
-  }
-
-}
+});
 
 
-function publishPost() {
+/* =========================
+   STOP RECORDING
+========================= */
 
-  const nickname =
-    document.getElementById("nickname").value;
+stopBtn.addEventListener("click", () => {
 
-  const text =
-    document.getElementById("postText").value.trim();
+    if(mediaRecorder){
 
-  if (!text && !audioBlob) {
+        mediaRecorder.stop();
 
-    alert("اكتب نصاً أو سجل صوتاً أولاً.");
+        mediaRecorder.stream
+        .getTracks()
+        .forEach(track => track.stop());
 
-    return;
-  }
+        recordBtn.disabled = false;
+        stopBtn.disabled = true;
 
-  const post =
-    document.createElement("div");
-
-  post.className = "post";
-
-  let audioHTML = "";
-
-  if (audioBlob) {
-
-    const audioURL =
-      URL.createObjectURL(audioBlob);
-
-    audioHTML = `
-      <audio controls src="${audioURL}"></audio>
-    `;
-  }
-
-  post.innerHTML = `
-
-    <div class="user">
-      👤 ${nickname}
-    </div>
-
-    <div class="date">
-      الآن
-    </div>
-
-    ${
-      text
-      ? `<p>${text}</p>`
-      : ""
     }
 
-    ${audioHTML}
+});
 
-    <div class="actions">
 
-      <button class="action"
-        onclick="likePost(this)">
-        ❤️ <span>0</span>
-      </button>
+/* =========================
+   PUBLISH
+========================= */
 
-      <button class="action"
-        onclick="showReply(this)">
-        💬 رد
-      </button>
+postBtn.addEventListener("click", async () => {
 
-      <button class="action"
-        onclick="reportPost()">
-        🚩 إبلاغ
-      </button>
+    try{
 
-    </div>
+        if(!audioBlob && !textContent.value.trim()){
 
-    <div class="reply-box">
+            alert("Fadlan qor qoraal ama duub cod.");
 
-      <textarea
-        placeholder="اكتب ردك..."
-      ></textarea>
+            return;
 
-      <button
-        class="post-btn"
-        onclick="addReply(this)">
-        إرسال الرد
-      </button>
+        }
 
-    </div>
-  `;
+        statusBox.textContent =
+        "⏳ Waa la dirayaa...";
 
-  document
-    .getElementById("posts")
-    .prepend(post);
+        let audioURL = null;
 
-  document.getElementById("postText").value = "";
 
-  audioBlob = null;
+        /* =========================
+           UPLOAD AUDIO
+        ========================= */
 
-  document.getElementById("previewAudio").style.display = "none";
+        if(audioBlob){
+
+            const fileName =
+            "voice_" +
+            Date.now() +
+            "_" +
+            Math.random()
+            .toString(36)
+            .substring(2) +
+            ".webm";
+
+
+            const { error:uploadError } =
+            await supabaseClient
+            .storage
+            .from("voice-recordings")
+            .upload(
+                fileName,
+                audioBlob,
+                {
+                    contentType:"audio/webm",
+                    upsert:false
+                }
+            );
+
+
+            if(uploadError){
+
+                console.error(uploadError);
+
+                alert(
+                    "Codka lama kaydin. Hubi Storage permissions."
+                );
+
+                statusBox.textContent = "";
+
+                return;
+            }
+
+
+            const { data } =
+            supabaseClient
+            .storage
+            .from("voice-recordings")
+            .getPublicUrl(fileName);
+
+
+            audioURL =
+            data.publicUrl;
+        }
+
+
+        /* =========================
+           NICKNAME
+        ========================= */
+
+        let nickname = "Arday";
+
+        const savedNickname =
+        localStorage.getItem("nickname");
+
+        if(savedNickname){
+            nickname = savedNickname;
+        }
+
+
+        /* =========================
+           DATABASE
+        ========================= */
+
+        const { error } =
+        await supabaseClient
+        .from("voice_posts")
+        .insert({
+
+            nickname: nickname,
+
+            text_content:
+            textContent.value.trim(),
+
+            audio_url:
+            audioURL
+
+        });
+
+
+        if(error){
+
+            console.error(error);
+
+            alert(
+                "Post-ka lama kaydin: " +
+                error.message
+            );
+
+            return;
+        }
+
+
+        textContent.value = "";
+        audioBlob = null;
+
+        preview.src = "";
+        preview.style.display = "none";
+
+        statusBox.textContent =
+        "✅ Waa la daabacay";
+
+        loadPosts();
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "Error: " + error.message
+        );
+
+    }
+
+});
+
+
+/* =========================
+   LOAD POSTS
+========================= */
+
+async function loadPosts(){
+
+    postsBox.innerHTML =
+    "<p style='text-align:center'>⏳ Loading...</p>";
+
+
+    const { data, error } =
+    await supabaseClient
+    .from("voice_posts")
+    .select("*")
+    .order("created_at",{
+        ascending:false
+    });
+
+
+    if(error){
+
+        console.error(error);
+
+        postsBox.innerHTML =
+        "<p>❌ Lama soo dejin karin posts.</p>";
+
+        return;
+    }
+
+
+    if(!data || data.length === 0){
+
+        postsBox.innerHTML =
+        "<p style='text-align:center;color:#777'>Weli wax post ah ma jiraan.</p>";
+
+        return;
+    }
+
+
+    postsBox.innerHTML = "";
+
+
+    data.forEach(post => {
+
+        const item =
+        document.createElement("div");
+
+        item.className = "post-item";
+
+
+        let html = `
+            <div class="nickname">
+                👤 ${escapeHtml(post.nickname || "Arday")}
+            </div>
+        `;
+
+
+        if(post.text_content){
+
+            html += `
+                <div>
+                    ${escapeHtml(post.text_content)}
+                </div>
+            `;
+
+        }
+
+
+        if(post.audio_url){
+
+            html += `
+                <audio controls src="${post.audio_url}"></audio>
+            `;
+
+        }
+
+
+        if(post.created_at){
+
+            const date =
+            new Date(post.created_at);
+
+            html += `
+                <div class="time">
+                    ${date.toLocaleString("so-SO")}
+                </div>
+            `;
+
+        }
+
+
+        item.innerHTML = html;
+
+        postsBox.appendChild(item);
+
+    });
+
 }
 
 
-function likePost(button) {
+/* =========================
+   SECURITY
+========================= */
 
-  const number =
-    button.querySelector("span");
+function escapeHtml(text){
 
-  number.textContent =
-    Number(number.textContent) + 1;
-}
-
-
-function showReply(button) {
-
-  const post =
-    button.closest(".post");
-
-  const replyBox =
-    post.querySelector(".reply-box");
-
-  replyBox.style.display = "block";
-}
-
-
-function addReply(button) {
-
-  const box =
-    button.closest(".reply-box");
-
-  const textarea =
-    box.querySelector("textarea");
-
-  const text =
-    textarea.value.trim();
-
-  if (!text) {
-    alert("اكتب الرد أولاً.");
-    return;
-  }
-
-  const reply =
+    const div =
     document.createElement("div");
 
-  reply.className = "reply";
+    div.textContent = text;
 
-  reply.innerHTML =
-    "👤 أنت: " + text;
-
-  box.appendChild(reply);
-
-  textarea.value = "";
-}
-
-
-function reportPost() {
-
-  alert(
-    "تم إرسال البلاغ إلى الإدارة للمراجعة 🚩"
-  );
+    return div.innerHTML;
 
 }
+
+
+/* =========================
+   START
+========================= */
+
+loadPosts();
 
 </script>
 
