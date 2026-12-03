@@ -6,6 +6,8 @@
 
   <title>الطلاب | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -37,61 +39,79 @@
 
     .info {
       background: white;
-      padding: 18px;
-      border-radius: 15px;
+      padding: 20px;
+      border-radius: 16px;
       margin-bottom: 18px;
+      text-align: center;
       box-shadow: 0 3px 10px rgba(0,0,0,.05);
     }
 
     .info strong {
+      display: block;
       color: #12372a;
-      font-size: 25px;
+      font-size: 30px;
+      margin-top: 8px;
     }
 
     .search {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: 1px solid #ddd;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 15px;
       margin-bottom: 18px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: #12372a;
     }
 
     .student {
       background: white;
       padding: 18px;
-      border-radius: 15px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      margin-bottom: 13px;
       box-shadow: 0 3px 10px rgba(0,0,0,.05);
     }
 
     .student h3 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       color: #12372a;
     }
 
     .student p {
-      margin: 5px 0;
+      margin: 7px 0;
       color: #666;
-      font-size: 14px;
+    }
+
+    .nickname {
+      color: #12372a;
+      font-weight: bold;
     }
 
     .status {
       display: inline-block;
       margin-top: 8px;
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 8px;
       background: #e8f5e9;
       color: #176b35;
       font-size: 13px;
     }
 
-    .empty {
-      text-align: center;
+    .loading,
+    .empty,
+    .error {
       background: white;
       padding: 30px;
-      border-radius: 15px;
-      color: #777;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .error {
+      color: #b3261e;
     }
 
     .back {
@@ -100,6 +120,7 @@
       margin: 25px;
       color: #12372a;
       text-decoration: none;
+      font-weight: bold;
     }
 
     footer {
@@ -121,8 +142,8 @@
 <div class="container">
 
   <div class="info">
-    <div>عدد الطلاب المسجلين</div>
-    <strong id="studentCount">10</strong>
+    عدد الطلاب المسجلين
+    <strong id="studentCount">0</strong>
   </div>
 
   <input
@@ -130,10 +151,13 @@
     id="search"
     class="search"
     placeholder="🔎 البحث عن طالب..."
-    oninput="searchStudents()"
   >
 
-  <div id="studentsList"></div>
+  <div id="studentsList">
+    <div class="loading">
+      جاري تحميل الطلاب...
+    </div>
+  </div>
 
 </div>
 
@@ -148,70 +172,93 @@
 
 <script>
 
-const students = [
+/* ==============================
+   SUPABASE CONNECTION
+============================== */
 
-  {
-    name: "Drs Smile",
-    nickname: "Drs Smile",
-    status: "حاضر"
-  },
+const SUPABASE_URL =
+  "https://tzzzspzxalyuraccxtsi.supabase.co";
 
-  {
-    name: "Dr Apdalla",
-    nickname: "Dr Apdalla",
-    status: "حاضر"
-  },
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
 
-  {
-    name: "Jannah",
-    nickname: "Jannah",
-    status: "حاضر"
-  },
+const supabaseClient =
+  supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
-  {
-    name: "Safia",
-    nickname: "Safia",
-    status: "حاضر"
-  },
 
-  {
-    name: "Abdi Hajji",
-    nickname: "Abdi Hajji",
-    status: "حاضر"
-  },
+/* ==============================
+   VARIABLES
+============================== */
 
-  {
-    name: "Yaxya",
-    nickname: "Yaxya",
-    status: "حاضر"
-  },
+let students = [];
 
-  {
-    name: "Ibtihaal",
-    nickname: "Ibtihaal",
-    status: "حاضر"
-  },
 
-  {
-    name: "Eliza",
-    nickname: "Eliza",
-    status: "غائب"
-  },
+/* ==============================
+   LOAD STUDENTS
+============================== */
 
-  {
-    name: "Sheyma",
-    nickname: "Sheyma",
-    status: "حاضر"
-  },
+async function loadStudents() {
 
-  {
-    name: "Muntasir",
-    nickname: "Muntasir",
-    status: "حاضر"
+  const list =
+    document.getElementById("studentsList");
+
+  list.innerHTML = `
+    <div class="loading">
+      ⏳ جاري تحميل الطلاب...
+    </div>
+  `;
+
+  const { data, error } =
+    await supabaseClient
+      .from("profiles")
+      .select("id, full_name, nickname, role")
+      .order("full_name", {
+        ascending: true
+      });
+
+
+  /* ERROR */
+
+  if (error) {
+
+    console.error(error);
+
+    list.innerHTML = `
+      <div class="error">
+        ❌ حدث خطأ أثناء تحميل الطلاب
+        <br><br>
+        ${error.message}
+      </div>
+    `;
+
+    return;
   }
 
-];
 
+  /* SAVE DATA */
+
+  students = data || [];
+
+
+  /* COUNT */
+
+  document.getElementById(
+    "studentCount"
+  ).textContent = students.length;
+
+
+  /* SHOW */
+
+  showStudents(students);
+}
+
+
+/* ==============================
+   SHOW STUDENTS
+============================== */
 
 function showStudents(list) {
 
@@ -220,13 +267,18 @@ function showStudents(list) {
 
   container.innerHTML = "";
 
+
   if (list.length === 0) {
 
-    container.innerHTML =
-      `<div class="empty">لم يتم العثور على الطالب</div>`;
+    container.innerHTML = `
+      <div class="empty">
+        لا يوجد طلاب مسجلون حالياً
+      </div>
+    `;
 
     return;
   }
+
 
   list.forEach(student => {
 
@@ -235,46 +287,113 @@ function showStudents(list) {
 
     div.className = "student";
 
+
+    const nickname =
+      student.nickname || "طالب";
+
+    const fullName =
+      student.full_name || "غير متوفر";
+
+    const role =
+      student.role || "student";
+
+
     div.innerHTML = `
-      <h3>👤 ${student.nickname}</h3>
-      <p>الاسم: ${student.name}</p>
+      <h3>
+        👤
+        <span class="nickname">
+          ${escapeHTML(nickname)}
+        </span>
+      </h3>
+
+      <p>
+        <strong>الاسم:</strong>
+        ${escapeHTML(fullName)}
+      </p>
+
+      <p>
+        <strong>الدور:</strong>
+        ${escapeHTML(role)}
+      </p>
+
       <span class="status">
-        ${student.status === "حاضر"
-          ? "🟢 حاضر"
-          : "🔴 غائب"}
+        🟢 مسجل في البرنامج
       </span>
     `;
+
 
     container.appendChild(div);
 
   });
-
 }
 
 
-function searchStudents() {
+/* ==============================
+   SEARCH
+============================== */
 
-  const value =
-    document
-      .getElementById("search")
-      .value
-      .toLowerCase();
+document
+  .getElementById("search")
+  .addEventListener("input", function () {
 
-  const filtered =
-    students.filter(student =>
-      student.name.toLowerCase().includes(value) ||
-      student.nickname.toLowerCase().includes(value)
-    );
+    const value =
+      this.value
+        .trim()
+        .toLowerCase();
 
-  showStudents(filtered);
 
+    if (!value) {
+
+      showStudents(students);
+
+      return;
+    }
+
+
+    const filtered =
+      students.filter(student => {
+
+        const name =
+          (student.full_name || "")
+            .toLowerCase();
+
+        const nickname =
+          (student.nickname || "")
+            .toLowerCase();
+
+        return (
+          name.includes(value) ||
+          nickname.includes(value)
+        );
+
+      });
+
+
+    showStudents(filtered);
+
+  });
+
+
+/* ==============================
+   SECURITY DISPLAY HELPER
+============================== */
+
+function escapeHTML(value) {
+
+  const div =
+    document.createElement("div");
+
+  div.textContent = value;
+
+  return div.innerHTML;
 }
 
 
-document.getElementById("studentCount").textContent =
-  students.length;
+/* ==============================
+   START
+============================== */
 
-showStudents(students);
+loadStudents();
 
 </script>
 
