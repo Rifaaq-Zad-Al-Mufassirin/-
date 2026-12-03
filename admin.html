@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>لوحة الإدارة | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #12372a;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .welcome {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .welcome h2 {
+      margin-top: 0;
+      color: #12372a;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    }
+
+    .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 8px 0;
+      color: #12372a;
+    }
+
+    .card p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .card button {
+      border: 0;
+      background: #12372a;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: white;
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 27px;
+      color: #12372a;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin: 25px;
+      color: #12372a;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🛠️ لوحة الإدارة</h1>
+  <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
+</header>
+
+<div class="container">
+
+  <div class="welcome">
+    <h2>مرحباً بك في لوحة الإدارة</h2>
+    <p>
+      من هنا يمكن إدارة ومتابعة برنامج رِفَاقُ زَادِ المُفَسِّرِينَ.
+    </p>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong>10</strong>
+      <span>الطلاب</span>
+    </div>
+
+    <div class="stat">
+      <strong>9</strong>
+      <span>الحاضرون</span>
+    </div>
+
+    <div class="stat">
+      <strong>1</strong>
+      <span>الغائبون</span>
+    </div>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>الطلاب</h3>
+      <p>عرض وإدارة الطلاب</p>
+      <button onclick="alert('قسم الطلاب قيد التطوير')">
+        فتح
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">✅</div>
+      <h3>الحضور</h3>
+      <p>متابعة حضور الطلاب</p>
+      <button onclick="location.href='attendance.html'">
+        فتح
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>الاختبارات</h3>
+      <p>إدارة الاختبارات والأسئلة</p>
+      <button onclick="location.href='quiz.html'">
+        فتح
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">📢</div>
+      <h3>الإعلانات</h3>
+      <p>إدارة إعلانات البرنامج</p>
+      <button onclick="location.href='announcements.html'">
+        فتح
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎙️</div>
+      <h3>المناقشات الصوتية</h3>
+      <p>متابعة المشاركات الصوتية</p>
+      <button onclick="location.href='voice.html'">
+        فتح
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>المقررات والمحتوى</h3>
+      <p>إدارة محتوى البرنامج</p>
+      <button onclick="location.href='tafsir.html'">
+        فتح
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<a href="dashboard.html" class="back">
+  ← العودة إلى لوحة الطالب
+</a>
+
+<footer>
+  رِفَاقُ زَادِ المُفَسِّرِينَ © 2026
+</footer>
+
+</body>
+</html>
