@@ -4,178 +4,122 @@ document.addEventListener("DOMContentLoaded", function () {
 
   nav.innerHTML = `
     <style>
-      .main-nav {
-        background: #075e54;
-        color: white;
-        padding: 12px 15px;
-        position: sticky;
-        top: 0;
-        z-index: 9999;
-        box-shadow: 0 2px 10px rgba(0,0,0,.15);
+      .rifaaq-nav{
+        background:#075e54;
+        color:white;
+        padding:12px;
+        position:sticky;
+        top:0;
+        z-index:99999;
+        box-shadow:0 2px 10px rgba(0,0,0,.2);
+        font-family:Arial,sans-serif;
       }
 
-      .nav-inner {
-        max-width: 1100px;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+      .rifaaq-inner{
+        max-width:1100px;
+        margin:auto;
       }
 
-      .nav-logo {
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-        font-size: 17px;
-        white-space: nowrap;
+      .rifaaq-top{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
       }
 
-      .nav-links {
-        display: flex;
-        gap: 7px;
-        flex-wrap: wrap;
-        justify-content: center;
+      .rifaaq-logo{
+        color:white;
+        text-decoration:none;
+        font-weight:bold;
+        font-size:17px;
       }
 
-      .nav-links a {
-        color: white;
-        text-decoration: none;
-        padding: 8px 10px;
-        border-radius: 8px;
-        font-size: 14px;
+      .rifaaq-menu{
+        display:none;
+        background:none;
+        border:0;
+        color:white;
+        font-size:25px;
       }
 
-      .nav-links a:hover {
-        background: rgba(255,255,255,.15);
+      .rifaaq-links{
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:5px;
+        margin-top:10px;
       }
 
-      .nav-menu {
-        display: none;
-        border: 0;
-        background: transparent;
-        color: white;
-        font-size: 25px;
-        cursor: pointer;
+      .rifaaq-links a{
+        color:white;
+        text-decoration:none;
+        padding:9px 11px;
+        border-radius:8px;
+        font-size:14px;
       }
 
-      @media(max-width:700px) {
+      .rifaaq-links a:hover{
+        background:rgba(255,255,255,.18);
+      }
 
-        .nav-inner {
-          display: block;
+      @media(max-width:700px){
+        .rifaaq-menu{
+          display:block;
         }
 
-        .nav-logo-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
+        .rifaaq-links{
+          display:none;
+          flex-direction:column;
         }
 
-        .nav-menu {
-          display: block;
+        .rifaaq-links.show{
+          display:flex;
         }
 
-        .nav-links {
-          display: none;
-          flex-direction: column;
-          margin-top: 10px;
-        }
-
-        .nav-links.show {
-          display: flex;
-        }
-
-        .nav-links a {
-          background: rgba(255,255,255,.08);
-          text-align: center;
-          padding: 11px;
+        .rifaaq-links a{
+          text-align:center;
+          background:rgba(255,255,255,.08);
         }
       }
     </style>
 
-    <nav class="main-nav">
+    <nav class="rifaaq-nav">
+      <div class="rifaaq-inner">
 
-      <div class="nav-inner">
+        <div class="rifaaq-top">
 
-        <div class="nav-logo-row">
-
-          <a class="nav-logo" href="index.html">
+          <a class="rifaaq-logo" href="index.html">
             رِفَاقُ زَادِ المُفَسِّرِينَ
           </a>
 
           <button
-            class="nav-menu"
-            onclick="toggleNav()">
+            class="rifaaq-menu"
+            onclick="document.getElementById('rifaaqLinks').classList.toggle('show')">
             ☰
           </button>
 
         </div>
 
-        <div class="nav-links" id="navLinks">
+        <div class="rifaaq-links" id="rifaaqLinks">
 
-          <a href="index.html">
-            🏠 الرئيسية
-          </a>
-
-          <a href="dashboard.html">
-            📊 الرئيسية الداخلية
-          </a>
-
-          <a href="quran.html">
-            📖 القرآن
-          </a>
-
-          <a href="tafsir.html">
-            📚 التفسير
-          </a>
-
-          <a href="quiz.html">
-            📝 الاختبارات
-          </a>
-
-          <a href="attendance.html">
-            ✅ الحضور
-          </a>
-
-          <a href="voice.html">
-            🎙️ الصوت
-          </a>
-
-          <a href="announcements.html">
-            📢 الإعلانات
-          </a>
-
-          <a href="feedback.html">
-            💬 الملاحظات
-          </a>
-
-          <a href="profile.html">
-            👤 الملف الشخصي
-          </a>
-
-          <a href="settings.html">
-            ⚙️ الإعدادات
-          </a>
+          <a href="index.html">🏠 الرئيسية</a>
+          <a href="dashboard.html">📊 المنصة</a>
+          <a href="quran.html">📖 القرآن</a>
+          <a href="tafsir.html">📚 التفسير</a>
+          <a href="quiz.html">📝 الاختبارات</a>
+          <a href="attendance.html">✅ الحضور</a>
+          <a href="voice.html">🎙️ الصوت</a>
+          <a href="announcements.html">📢 الإعلانات</a>
+          <a href="feedback.html">💬 الملاحظات</a>
+          <a href="profile.html">👤 الملف الشخصي</a>
+          <a href="settings.html">⚙️ الإعدادات</a>
+          <a href="admin.html">🛠️ الإدارة</a>
 
         </div>
 
       </div>
-
     </nav>
   `;
 
   document.body.prepend(nav);
 
 });
-
-
-function toggleNav() {
-
-  const links =
-    document.getElementById("navLinks");
-
-  if (links) {
-    links.classList.toggle("show");
-  }
-
-}
