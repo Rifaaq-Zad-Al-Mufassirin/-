@@ -6,6 +6,8 @@
 
   <title>الحضور | رِفَاقُ زَادِ المُفَسِّرِينَ</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -15,131 +17,83 @@
     body {
       margin: 0;
       background: #f5f7fb;
-      color: #222;
     }
 
     header {
       background: #12372a;
       color: white;
-      padding: 22px;
       text-align: center;
-    }
-
-    header h1 {
-      margin: 0 0 8px;
+      padding: 25px 15px;
     }
 
     .container {
-      max-width: 850px;
+      max-width: 900px;
       margin: auto;
       padding: 20px;
     }
 
-    .date-box {
+    .card {
       background: white;
-      padding: 20px;
-      border-radius: 15px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .date-box input {
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 16px;
-      margin-top: 10px;
-    }
-
-    .student {
-      background: white;
-      padding: 16px;
-      border-radius: 14px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 18px;
+      border-radius: 16px;
+      margin-bottom: 15px;
       box-shadow: 0 3px 10px rgba(0,0,0,.05);
     }
 
-    .name {
-      font-size: 17px;
-      font-weight: bold;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn {
-      border: 0;
-      padding: 9px 14px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .present {
-      background: #dff5e7;
-      color: #176b35;
-    }
-
-    .absent {
-      background: #f8dddd;
-      color: #a32121;
-    }
-
-    .active-present {
-      background: #198754;
-      color: white;
-    }
-
-    .active-absent {
-      background: #dc3545;
-      color: white;
-    }
-
-    .save {
+    .date {
       width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .student {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .student:last-child {
+      border-bottom: 0;
+    }
+
+    .name {
+      font-weight: bold;
+      color: #12372a;
+    }
+
+    select {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
       border: 0;
+      border-radius: 10px;
       background: #12372a;
       color: white;
-      padding: 15px;
-      border-radius: 12px;
-      font-size: 17px;
+      font-size: 16px;
       margin-top: 15px;
-      cursor: pointer;
     }
 
-    #message {
-      display: none;
-      background: white;
-      padding: 18px;
-      border-radius: 12px;
-      margin-top: 15px;
+    .message {
       text-align: center;
-      color: #176b35;
+      margin-top: 15px;
+      font-weight: bold;
     }
 
     .back {
       display: block;
       text-align: center;
-      margin-top: 20px;
+      margin: 25px;
       color: #12372a;
-      text-decoration: none;
-    }
-
-    @media (max-width: 600px) {
-      .student {
-        flex-direction: column;
-        gap: 12px;
-        align-items: stretch;
-      }
-
-      .buttons {
-        justify-content: center;
-      }
     }
   </style>
 </head>
@@ -147,160 +101,240 @@
 <body>
 
 <header>
-  <h1>📅 سجل الحضور</h1>
+  <h1>✅ الحضور والغياب</h1>
   <p>رِفَاقُ زَادِ المُفَسِّرِينَ</p>
 </header>
 
 <div class="container">
 
-  <div class="date-box">
-    <h2>تاريخ الحضور</h2>
+  <div class="card">
+
+    <label>
+      تاريخ الحضور
+    </label>
 
     <input
       type="date"
       id="attendanceDate"
+      class="date"
     >
+
+    <div id="students">
+      جاري تحميل الطلاب...
+    </div>
+
+    <button onclick="saveAttendance()">
+      💾 حفظ الحضور
+    </button>
+
+    <div
+      id="message"
+      class="message">
+    </div>
+
   </div>
-
-  <div id="students"></div>
-
-  <button class="save" onclick="saveAttendance()">
-    💾 حفظ الحضور
-  </button>
-
-  <div id="message">
-    تم حفظ سجل الحضور بنجاح ✅
-  </div>
-
-  <a href="dashboard.html" class="back">
-    ← العودة إلى لوحة الطالب
-  </a>
 
 </div>
 
+<a href="admin.html" class="back">
+  ← العودة إلى لوحة الإدارة
+</a>
+
+
 <script>
 
-const students = [
-  "Drs Smile",
-  "Dr Apdalla",
-  "Jannah",
-  "Safia",
-  "Abdi Hajji",
-  "Yaxya",
-  "Ibtihaal",
-  "Eliza",
-  "Sheyma",
-  "Muntasir"
-];
+const SUPABASE_URL =
+  "https://tzzzspzxalyuraccxtsi.supabase.co";
 
-const attendance = {};
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_JRFjsAYJWQxMx8aC7No7wQ_EikJ0Pna";
 
-const today = new Date().toISOString().split("T")[0];
-
-document.getElementById("attendanceDate").value = today;
-
-const studentsContainer = document.getElementById("students");
-
-students.forEach((student, index) => {
-
-  attendance[index] = "";
-
-  const div = document.createElement("div");
-
-  div.className = "student";
-
-  div.innerHTML = `
-    <div class="name">${student}</div>
-
-    <div class="buttons">
-
-      <button
-        class="btn present"
-        id="present-${index}"
-        onclick="setAttendance(${index}, 'present')">
-        ✅ حاضر
-      </button>
-
-      <button
-        class="btn absent"
-        id="absent-${index}"
-        onclick="setAttendance(${index}, 'absent')">
-        ❌ غائب
-      </button>
-
-    </div>
-  `;
-
-  studentsContainer.appendChild(div);
-
-});
+const supabaseClient =
+  supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
 
-function setAttendance(index, status) {
-
-  attendance[index] = status;
-
-  const presentButton =
-    document.getElementById(`present-${index}`);
-
-  const absentButton =
-    document.getElementById(`absent-${index}`);
-
-  presentButton.classList.remove("active-present");
-  absentButton.classList.remove("active-absent");
-
-  if (status === "present") {
-    presentButton.classList.add("active-present");
-  }
-
-  if (status === "absent") {
-    absentButton.classList.add("active-absent");
-  }
-}
+let students = [];
 
 
-function saveAttendance() {
+/* Today's date */
 
-  const date =
-    document.getElementById("attendanceDate").value;
+document.getElementById(
+  "attendanceDate"
+).value =
+  new Date().toISOString().split("T")[0];
 
-  let incomplete = false;
 
-  students.forEach((student, index) => {
+/* Load students */
 
-    if (!attendance[index]) {
-      incomplete = true;
-    }
+async function loadStudents() {
 
-  });
+  const box =
+    document.getElementById("students");
 
-  if (incomplete) {
+  const { data, error } =
+    await supabaseClient
+      .from("profiles")
+      .select("id, full_name, nickname")
+      .order("full_name");
 
-    alert("Fadlan dooro حاضر ama غائب dhammaan ardayda.");
+  if (error) {
+
+    box.innerHTML =
+      "❌ " + error.message;
 
     return;
   }
 
-  const record = {
-    date: date,
-    students: students.map((student, index) => ({
-      name: student,
-      status: attendance[index]
-    }))
-  };
+  students = data || [];
 
-  localStorage.setItem(
-    "rifaaq_attendance_" + date,
-    JSON.stringify(record)
-  );
+  showStudents();
+}
 
-  document.getElementById("message").style.display = "block";
 
-  window.scrollTo({
-    top: document.body.scrollHeight,
-    behavior: "smooth"
+/* Show students */
+
+function showStudents() {
+
+  const box =
+    document.getElementById("students");
+
+  box.innerHTML = "";
+
+  if (students.length === 0) {
+
+    box.innerHTML =
+      "لا يوجد طلاب مسجلون حالياً";
+
+    return;
+  }
+
+  students.forEach((student, index) => {
+
+    const row =
+      document.createElement("div");
+
+    row.className = "student";
+
+    row.innerHTML = `
+
+      <div>
+        <div class="name">
+          ${student.nickname || "طالب"}
+        </div>
+
+        <small>
+          ${student.full_name || ""}
+        </small>
+      </div>
+
+      <select
+        id="status-${index}">
+
+        <option value="present">
+          حاضر
+        </option>
+
+        <option value="absent">
+          غائب
+        </option>
+
+      </select>
+
+    `;
+
+    box.appendChild(row);
+
   });
 }
+
+
+/* Save attendance */
+
+async function saveAttendance() {
+
+  const date =
+    document.getElementById(
+      "attendanceDate"
+    ).value;
+
+  if (!date) {
+
+    showMessage(
+      "❌ اختر التاريخ أولاً",
+      "red"
+    );
+
+    return;
+  }
+
+
+  const records =
+    students.map((student, index) => {
+
+      return {
+
+        student_id: student.id,
+
+        student_name:
+          student.nickname ||
+          student.full_name ||
+          "طالب",
+
+        attendance_date: date,
+
+        status:
+          document.getElementById(
+            `status-${index}`
+          ).value
+
+      };
+
+    });
+
+
+  const { error } =
+    await supabaseClient
+      .from("attendance")
+      .insert(records);
+
+
+  if (error) {
+
+    console.error(error);
+
+    showMessage(
+      "❌ " + error.message,
+      "red"
+    );
+
+    return;
+  }
+
+
+  showMessage(
+    "تم حفظ الحضور بنجاح ✅",
+    "green"
+  );
+}
+
+
+/* Message */
+
+function showMessage(text, color) {
+
+  const message =
+    document.getElementById("message");
+
+  message.textContent = text;
+
+  message.style.color = color;
+}
+
+
+loadStudents();
 
 </script>
 
